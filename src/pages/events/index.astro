@@ -1,13 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
 import EventList from '../../components/EventList.astro';
 import { getEvents } from '../../lib/events';
 
 const { upcoming, past } = await getEvents();
 ---
 <Base title="イベント" description="カチテクのイベント一覧">
-  <h1>イベント</h1>
-  <p class="lead">勉強会、ハンズオン、もくもく会などの予定と記録です。</p>
+  <PageHead label="Events" title="イベント">  <p class="lead">勉強会、ハンズオン、もくもく会などの予定と記録です。</p>
+</PageHead>
 
   <h2>これからのイベント</h2>
   {upcoming.length > 0 ? <EventList events={upcoming} /> : (

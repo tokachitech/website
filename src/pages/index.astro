@@ -1,5 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import TileMosaic from '../components/TileMosaic.astro';
 import EventList from '../components/EventList.astro';
 import CommunityMap from '../components/CommunityMap.astro';
 import { getEvents } from '../lib/events';
@@ -8,71 +11,173 @@ import { u } from '../lib/url';
 const { upcoming } = await getEvents();
 ---
 <Base>
-  <section class="hero">
-    <p class="eyebrow">Tokachi Tech Community</p>
-    <h1>十勝のIT勉強会、カチテクです。</h1>
-    <p class="lead">
-      農業、食、宇宙、ものづくり、行政、学校。仕事や立場はちがっても「テック」を共通の話題に集まる勉強会です。エンジニアでなくても、パソコンが得意でなくても参加できます。生成AIのような身近なテーマから始めます。
-    </p>
-    <p class="actions">
-      <a class="btn" href={u('/join/')}>参加する</a>
-      <a class="btn ghost" href={u('/events/')}>イベントを見る</a>
-    </p>
+  <Fragment slot="full">
+    <Hero />
+    <Marquee />
+  </Fragment>
+
+  <section class="news reveal" aria-labelledby="news-title">
+    <div class="label">01 / News</div>
+    <div class="news-body">
+      <h2 id="news-title">帯広の勉強会を<br />再開します。</h2>
+      <div>
+        <p>2019年まで帯広で開いていた勉強会を、カチテクとして再開します。日程が決まったらイベントページでお知らせします。</p>
+        <dl class="facts">
+          <div><dt>第1回</dt><dd>2026年度中</dd></div>
+          <div><dt>場所</dt><dd>帯広市内</dd></div>
+          <div><dt>対象</dt><dd>どなたでも</dd></div>
+        </dl>
+      </div>
+    </div>
   </section>
 
-  <section class="goal">
-    <p class="goal-label">お知らせ</p>
-    <p class="goal-title">帯広の勉強会を再開します</p>
-    <p>2019年まで帯広で開いていた勉強会を、カチテクとして再開します。2026年度中に1回目を開く予定です。日程が決まったら<a href={u('/events/')}>イベント</a>に掲載します。</p>
+  <section aria-labelledby="themes-title">
+    <div class="sec-head reveal">
+      <div class="label">02 / Themes</div>
+      <h2 id="themes-title">扱うテーマ</h2>
+    </div>
+    <div class="bento">
+      <article class="cell ai reveal">
+        <span class="idx">T—01</span>
+        <p class="big" aria-hidden="true">AI</p>
+        <div class="cell-body">
+          <h3>生成AI</h3>
+          <p>ChatGPT などの生成AIを、仕事や暮らしでどう使えるか。使ったことがない人向けの回から始めます。</p>
+        </div>
+      </article>
+      <article class="cell photo agri reveal">
+        <TileMosaic lon={143.05} lat={42.88} z={15} cols={4} rows={3} />
+        <span class="idx">T—02</span>
+        <div class="cell-body">
+          <h3>農業・食・一次産業</h3>
+          <p>スマート農業やデータ活用など、十勝の基幹産業とテクノロジーの接点を取り上げます。</p>
+        </div>
+      </article>
+      <article class="cell photo space reveal">
+        <TileMosaic lon={143.3} lat={42.72} z={13} cols={4} rows={3} />
+        <span class="idx">T—03</span>
+        <div class="cell-body">
+          <h3>宇宙・衛星データ</h3>
+          <p>衛星画像で畑や森林を見るなど、宇宙のデータを十勝の身近な題材に使ってみます。</p>
+        </div>
+      </article>
+      <article class="cell mapcell reveal">
+        <TileMosaic lon={143.2} lat={42.92} z={14} cols={4} rows={3} layer="pale" />
+        <span class="idx">T—04</span>
+        <div class="cell-body">
+          <h3>地図・オープンデータ</h3>
+          <p>QGIS などの無料ソフトと公開データを使って、地域を地図で考えます。</p>
+          <a class="more" href={u('/foss4g/')}>使える道具とデータ</a>
+        </div>
+      </article>
+      <a class="cell open reveal" href="https://github.com/tokachitech/website/issues/new">
+        <span class="idx">T—??</span>
+        <div class="cell-body">
+          <h3>テーマ募集中</h3>
+          <p>話したいこと、聞きたいことがあれば提案してください。</p>
+        </div>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
   </section>
 
-  <h2>扱うテーマ</h2>
-  <div class="grid">
-    <div>
-      <h3>生成AI</h3>
-      <p>ChatGPT などの生成AIを、仕事や暮らしでどう使えるか。使ったことがない人向けの回から始めます。</p>
+  <section aria-labelledby="events-title">
+    <div class="sec-head reveal">
+      <div class="label">03 / Events</div>
+      <h2 id="events-title">次のイベント</h2>
+      <a class="sec-link" href={u('/events/')}>すべて見る →</a>
     </div>
-    <div>
-      <h3>農業・食・一次産業</h3>
-      <p>スマート農業やデータ活用など、十勝の基幹産業とテクノロジーの接点を取り上げます。</p>
-    </div>
-    <div>
-      <h3>宇宙・衛星データ</h3>
-      <p>衛星画像で畑や森林を見るなど、宇宙のデータを十勝の身近な題材に使ってみます。</p>
-    </div>
-    <div>
-      <h3>地図・オープンデータ</h3>
-      <p>QGIS などの無料ソフトと公開データを使って、地域を地図で考えます。<a href={u('/foss4g/')}>使える道具とデータ</a></p>
-    </div>
-  </div>
-  <p class="muted">テーマはこれに限りません。話したいこと、聞きたいことがあれば提案してください。</p>
+    {upcoming.length > 0 ? (
+      <EventList events={upcoming.slice(0, 3)} />
+    ) : (
+      <div class="empty reveal">
+        <p class="empty-big">日程調整中</p>
+        <p class="muted">第1回の日程が決まりしだい、ここに掲載します。</p>
+      </div>
+    )}
+  </section>
 
-  <h2>次のイベント</h2>
-  {upcoming.length > 0 ? (
-    <EventList events={upcoming.slice(0, 3)} />
-  ) : (
-    <p class="muted">
-      現在予定しているイベントはありません。やってみたい企画があれば
-      <a href="https://github.com/tokachitech/website/issues/new">GitHub の Issue</a> で提案してください。
-    </p>
-  )}
-  <p><a href={u('/events/')}>イベント一覧へ</a></p>
+  <section aria-labelledby="map-title">
+    <div class="sec-head reveal">
+      <div class="label">04 / Map</div>
+      <h2 id="map-title">コミュニティマップ</h2>
+      <a class="sec-link" href={u('/map/')}>大きな地図で見る →</a>
+    </div>
+    <p class="muted map-note">イベントの会場や、参加者が紹介したい十勝の場所をまとめています。</p>
+    <div class="reveal"><CommunityMap height="420px" controls={false} /></div>
+  </section>
 
-  <h2>コミュニティマップ</h2>
-  <p>イベントの会場や、参加者が紹介したい十勝の場所を地図にまとめています。地図データの追加も GitHub から誰でも提案できます。</p>
-  <CommunityMap height="360px" controls={false} />
-  <p><a href={u('/map/')}>大きな地図で見る</a></p>
+  <section class="cta reveal" aria-labelledby="cta-title">
+    <div class="label">05 / Join</div>
+    <h2 id="cta-title">一緒に運営する人を<br />探しています。</h2>
+    <p>いまは1人で運営しています。企画、会場、当日の手伝い、サイトの更新。できる範囲で関わってくれる人を募集しています。</p>
+    <a class="btn" href={u('/join/')}>参加方法を見る</a>
+  </section>
 </Base>
 
 <style>
-  .hero { padding: 1.5rem 0 1rem; }
-  .eyebrow { color: var(--soil); font-weight: 700; letter-spacing: 0.08em; font-size: 0.85rem; margin: 0 0 0.5rem; }
-  .actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.5rem; }
-  .goal { margin: 2rem 0 0; padding: 1.2rem 1.4rem; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--soil); border-radius: var(--radius); }
-  .goal p { margin: 0.3rem 0; }
-  .goal-label { color: var(--soil); font-weight: 700; font-size: 0.85rem; }
-  .goal-title { font-size: 1.3rem; font-weight: 700; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 2rem; }
-  .grid h3 { margin-top: 0.8rem; }
-  .grid p { margin: 0.2rem 0 0.8rem; }
+  section { margin-top: clamp(4rem, 9vw, 7.5rem); }
+  .sec-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0.6rem 1rem; margin-bottom: 2rem; }
+  .sec-head .label { grid-column: 1 / -1; }
+  .sec-head h2 { margin: 0; }
+  @media (max-width: 600px) { .sec-head { grid-template-columns: 1fr; } }
+  .sec-link { font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .sec-link:hover { text-decoration: underline; }
+
+  .news .label { align-self: start; margin-top: 0.6rem; }
+  .news { display: grid; grid-template-columns: 12rem 1fr; gap: 1.5rem; padding-top: 2rem; border-top: 1px solid var(--ink); }
+  .news-body { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 3rem; align-items: start; }
+  .news h2 { margin: 0; font-size: clamp(2rem, 4.6vw, 3.6rem); font-weight: 900; letter-spacing: -0.035em; }
+  .facts { margin: 1.5rem 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .facts div { display: grid; grid-template-columns: 6rem 1fr; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+  .facts dt { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); padding-top: 0.2rem; }
+  .facts dd { margin: 0; font-weight: 700; }
+  @media (max-width: 860px) { .news, .news-body { grid-template-columns: 1fr; } }
+
+  .bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(15rem, auto); gap: 12px; }
+  .cell {
+    position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius);
+    padding: 1.4rem; display: flex; flex-direction: column; justify-content: flex-end;
+    background: var(--paper-2); border: 1px solid var(--line); text-decoration: none; color: inherit;
+  }
+  .cell :global(.mosaic) { z-index: -2; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+  .cell:hover :global(.mosaic) { transform: scale(1.06); }
+  .cell h3 { margin: 0 0 0.3rem; font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 900; }
+  .cell p { margin: 0; font-size: 0.93rem; line-height: 1.75; }
+  .cell-body { max-width: 30rem; }
+  .idx { position: absolute; top: 1.1rem; left: 1.4rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; }
+  .ai { grid-column: span 2; grid-row: span 2; background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .ai .big {
+    position: absolute; top: 0.5rem; right: 1rem; margin: 0;
+    font-size: clamp(8rem, 22vw, 17rem); font-weight: 800; letter-spacing: -0.08em; line-height: 1;
+    color: var(--lime);
+  }
+  .ai .cell-body { position: relative; }
+  .photo { color: #f3f1ea; border: none; grid-column: span 2; }
+  .photo::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(10,12,8,.85) 0%, rgba(10,12,8,.25) 60%, rgba(10,12,8,.1) 100%); }
+  .mapcell { grid-column: span 3; color: #0f110d; }
+  .mapcell::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(243,241,234,.97) 0%, rgba(243,241,234,.88) 50%, rgba(243,241,234,.2) 90%); }
+  .more { display: inline-block; margin-top: 0.8rem; font-weight: 700; }
+  .open { background: transparent; border: 1.5px dashed var(--ink); transition: background 0.25s ease; }
+  .open:hover { background: var(--lime); color: var(--lime-ink); }
+  .arrow { position: absolute; top: 0.8rem; right: 1.1rem; font-size: 2rem; line-height: 1; }
+  @media (max-width: 900px) {
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ai, .photo, .mapcell { grid-column: span 2; }
+    .ai { grid-row: span 1; min-height: 22rem; }
+  }
+  @media (max-width: 560px) {
+    .bento { grid-template-columns: 1fr; }
+    .ai, .photo, .mapcell, .open { grid-column: auto; }
+  }
+
+  .empty { border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 2.5rem); background: repeating-linear-gradient(-45deg, transparent 0 14px, var(--paper-2) 14px 15px); }
+  .empty-big { font-size: clamp(2rem, 6vw, 4rem); font-weight: 900; letter-spacing: -0.04em; margin: 0; line-height: 1.1; }
+  .map-note { margin: -1rem 0 1.2rem; }
+
+  .cta { background: var(--ink); color: var(--paper); border-radius: calc(var(--radius) * 1.5); padding: clamp(2rem, 6vw, 4.5rem); position: relative; overflow: hidden; }
+  .cta h2 { margin: 1.2rem 0 1rem; font-size: clamp(2rem, 5vw, 3.8rem); font-weight: 900; letter-spacing: -0.035em; }
+  .cta p { max-width: 34rem; opacity: 0.85; margin-bottom: 2rem; }
+  .cta .label { color: rgba(243,241,234,.7); }
+  .cta .label::before { box-shadow: none; }
 </style>

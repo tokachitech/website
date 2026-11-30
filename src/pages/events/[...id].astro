@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
 import { u, formatDateTime } from '../../lib/url';
 
 export async function getStaticPaths() {
@@ -13,8 +14,9 @@ const d = event.data;
 const gsi = d.location ? `https://maps.gsi.go.jp/#17/${d.location[1]}/${d.location[0]}/` : null;
 ---
 <Base title={d.title} description={d.summary}>
-  <p><a href={u('/events/')}>← イベント一覧</a></p>
-  <h1>{d.title}</h1>
+  <PageHead label="Event" title={d.title}>
+    <p class="lead">{d.summary}</p>
+  </PageHead>
   <div class="table-scroll">
     <table class="info">
       <tbody>
@@ -26,8 +28,10 @@ const gsi = d.location ? `https://maps.gsi.go.jp/#17/${d.location[1]}/${d.locati
     </table>
   </div>
   <div class="prose"><Content /></div>
+  <p class="back"><a href={u('/events/')}>← イベント一覧へ</a></p>
 </Base>
 <style>
   .info { max-width: 44rem; margin-bottom: 1.5rem; }
   .info th { width: 5rem; }
+  .back { margin-top: 3rem; font-weight: 700; }
 </style>

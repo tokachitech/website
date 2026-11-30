@@ -1,0 +1,104 @@
+---
+import { u } from '../lib/url';
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-map" data-hero-map aria-hidden="true"></div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-top">
+      <span class="chip">Tokachi Tech Community</span>
+      <span class="coord" data-coord>42.80°N 143.10°E</span>
+    </div>
+    <h1 id="hero-title">十勝の<br /><span class="hl">IT勉強会</span></h1>
+    <p class="hero-lead">
+      農業、食、宇宙、ものづくり、行政、学校。仕事や立場はちがっても「テック」を共通の話題に集まる勉強会です。エンジニアでなくても、パソコンが得意でなくても参加できます。
+    </p>
+    <p class="hero-actions">
+      <a class="btn" href={u('/join/')}>参加する</a>
+      <a class="btn ghost" href={u('/events/')}>イベントを見る</a>
+    </p>
+    <p class="hero-cap">背景：十勝平野の畑（地理院タイル 全国最新写真）</p>
+  </div>
+</section>
+
+<script>
+  import maplibregl from 'maplibre-gl';
+  import 'maplibre-gl/dist/maplibre-gl.css';
+
+  const el = document.querySelector<HTMLElement>('[data-hero-map]');
+  const coord = document.querySelector<HTMLElement>('[data-coord]');
+  if (el) {
+    const map = new maplibregl.Map({
+      container: el,
+      center: [143.1, 42.8],
+      zoom: 13.6,
+      bearing: -12,
+      interactive: false,
+      attributionControl: false,
+      style: {
+        version: 8,
+        sources: {
+          photo: {
+            type: 'raster', tileSize: 256, maxzoom: 18,
+            tiles: ['https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg'],
+          },
+        },
+        layers: [{ id: 'photo', type: 'raster', source: 'photo', paint: { 'raster-saturation': -0.15, 'raster-contrast': 0.08 } }],
+      },
+    });
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const show = () => {
+      const c = map.getCenter();
+      if (coord) coord.textContent = `${c.lat.toFixed(2)}°N ${c.lng.toFixed(2)}°E`;
+    };
+    map.on('load', () => {
+      el.classList.add('ready');
+      show();
+      if (still) return;
+      // 畑の上をゆっくり流れる
+      let last = performance.now();
+      let visible = true;
+      new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(el);
+      const tick = (t: number) => {
+        const dt = Math.min(t - last, 64);
+        last = t;
+        if (visible && !document.hidden) map.panBy([dt * 0.012, dt * -0.004], { duration: 0 });
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      setInterval(show, 1000);
+    });
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    min-height: min(92svh, 820px); display: flex; align-items: flex-end;
+    background: #1d2418; color: #f3f1ea;
+  }
+  .hero-map { position: absolute; inset: 0; z-index: -2; opacity: 0; transition: opacity 1.2s ease; }
+  .hero-map:global(.ready) { opacity: 1; }
+  .hero-shade {
+    position: absolute; inset: 0; z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(10, 12, 8, 0.45) 0%, rgba(10, 12, 8, 0) 30%),
+      linear-gradient(75deg, rgba(10, 12, 8, 0.88) 0%, rgba(10, 12, 8, 0.55) 45%, rgba(10, 12, 8, 0.05) 80%);
+  }
+  .hero-inner { width: 100%; padding-top: 3rem; padding-bottom: clamp(2rem, 5vw, 3.5rem); }
+  .hero-top { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: clamp(2rem, 8vh, 5rem); }
+  .chip {
+    font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.3rem 0.8rem; border: 1px solid rgba(243, 241, 234, 0.4); border-radius: 999px;
+    backdrop-filter: blur(6px);
+  }
+  .coord { font-family: var(--mono); font-size: 0.75rem; opacity: 0.75; font-variant-numeric: tabular-nums; }
+  h1 {
+    font-size: clamp(3.2rem, 12vw, 9.5rem); line-height: 0.98; letter-spacing: -0.05em;
+    margin: 0 0 1.6rem; font-weight: 900;
+  }
+  .hl { color: var(--lime); }
+  .hero-lead { max-width: 34rem; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.95; opacity: 0.92; }
+  .hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 2rem; }
+  .hero-cap { font-family: var(--mono); font-size: 0.68rem; opacity: 0.55; margin-top: 2.5rem; letter-spacing: 0.03em; }
+</style>

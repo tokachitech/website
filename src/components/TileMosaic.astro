@@ -1,0 +1,26 @@
+---
+import { tileGrid, type TileLayer } from '../lib/tiles';
+
+interface Props {
+  lon: number;
+  lat: number;
+  z?: number;
+  cols?: number;
+  rows?: number;
+  layer?: TileLayer;
+  class?: string;
+}
+const { lon, lat, z = 15, cols = 4, rows = 3, layer = 'seamlessphoto', class: cls = '' } = Astro.props;
+const urls = tileGrid(lon, lat, z, cols, rows, layer);
+---
+<div class:list={['mosaic', cls]} style={`--cols:${cols}`} aria-hidden="true">
+  {urls.map((src) => <img src={src} alt="" width="256" height="256" loading="lazy" decoding="async" />)}
+</div>
+<style>
+  .mosaic {
+    position: absolute; inset: 0; overflow: hidden;
+    display: grid; grid-template-columns: repeat(var(--cols), 256px);
+    place-content: center;
+  }
+  .mosaic img { display: block; width: 256px; height: 256px; max-width: none; }
+</style>

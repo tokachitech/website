@@ -1,14 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 import CommunityMap from '../components/CommunityMap.astro';
 ---
 <Base title="コミュニティマップ" description="カチテクのイベント会場や、参加者が紹介する十勝の場所の地図">
-  <h1>コミュニティマップ</h1>
-  <p class="lead">イベントの会場や、参加者が紹介したい十勝の場所をまとめた地図です。</p>
+  <PageHead label="Map" title="コミュニティマップ">  <p class="lead">イベントの会場や、参加者が紹介したい十勝の場所をまとめた地図です。</p>
+</PageHead>
   <p class="legend">
-    <span><i style="background:#2f6b3a"></i>これからのイベント</span>
-    <span><i style="background:#9aa59c"></i>過去のイベント</span>
-    <span><i style="background:#8a5a2b"></i>紹介された場所</span>
+    <span><i style="background:#c8f03c"></i>これからのイベント</span>
+    <span><i style="background:#9a9e93"></i>過去のイベント</span>
+    <span><i style="background:#a0643a"></i>紹介された場所</span>
   </p>
   <CommunityMap height="min(70vh, 640px)" />
 
@@ -34,5 +35,5 @@ import CommunityMap from '../components/CommunityMap.astro';
 </Base>
 <style>
   .legend { display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
-  .legend i { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; margin-right: 0.35rem; vertical-align: -0.05em; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+  .legend i { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; margin-right: 0.35rem; vertical-align: -0.05em; border: 2px solid var(--ink); }
 </style>

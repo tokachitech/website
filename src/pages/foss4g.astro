@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
 
 const tools = [
   { name: 'QGIS', url: 'https://qgis.org/', desc: 'デスクトップGIS。データの閲覧・編集・分析・地図作成まで一通りこなせる。最初の一本に。' },
@@ -27,7 +28,7 @@ const data = [
 ];
 ---
 <Base title="地図・衛星データ" description="十勝で使える無料の地図ソフト（FOSS4G）、衛星データ、オープンデータの紹介">
-  <h1>地図・衛星データ</h1>
+  <PageHead label="Tools & Data" title="地図・衛星データ"></PageHead>
   <div class="prose">
     <p class="lead">
       FOSS4G（Free and Open Source Software for Geospatial）は、地理空間情報を扱うオープンソースソフトウェアの総称であり、それを使う人たちが集まる国際カンファレンスの名前でもあります。
