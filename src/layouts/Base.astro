@@ -10,9 +10,10 @@ const { title, description = '十勝のテクノロジーコミュニティ「�
 const fullTitle = title ? `${title} | カチテク` : 'カチテク | 十勝のテックコミュニティ';
 const path = Astro.url.pathname;
 const nav = [
+  { href: u('/foss4g-hokkaido/'), label: 'FOSS4G Hokkaido を十勝へ' },
   { href: u('/events/'), label: 'イベント' },
   { href: u('/map/'), label: 'マップ' },
-  { href: u('/foss4g/'), label: 'FOSS4G' },
+  { href: u('/foss4g/'), label: 'FOSS4Gとは' },
   { href: u('/join/'), label: '参加する' },
 ];
 ---
@@ -58,10 +59,8 @@ const nav = [
           <span class="sep">/</span> <a href={u('/code-of-conduct/')}>行動規範</a>
         </p>
         <p class="muted small">
-          このサイトはオープンソースで構築・公開しています（MIT License）。
-          地図：<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a> /
-          <a href="https://maplibre.org/">MapLibre GL JS</a>。
-          アクセス解析・外部フォントは使用していません。
+          このサイトはオープンソースで構築・公開しています（MIT License）。地図：<a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a> /
+          <a href="https://maplibre.org/">MapLibre GL JS</a>。アクセス解析・外部フォントは使用していません。
         </p>
       </div>
     </footer>

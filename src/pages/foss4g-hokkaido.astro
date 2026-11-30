@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/url';
+
+// 現在の段階はここを書き換えて更新する（0 始まり）
+const current = 0;
+const steps = [
+  { title: '仲間を集める', body: '十勝で FOSS4G に関心のある人を見つけ、勉強会やハンズオンを定期的に開く。参加者の顔ぶれと回数を積み上げる。' },
+  { title: '十勝での実績をつくる', body: 'ハンズオン、マッピングパーティ、地域データを使った作品づくりなどを重ね、FOSS4G Hokkaido への参加・発表も行う。' },
+  { title: '開催地として相談する', body: 'FOSS4G Hokkaido の運営の方々に、十勝での開催について相談する。必要な体制や条件を確認する。' },
+  { title: '会場と体制を整える', body: '会場、運営スタッフ、協力いただける団体・企業、宿泊や移動の案内などを準備する。' },
+  { title: '十勝で開催する', body: '十勝の題材を取り入れたハンズオンやセッションで、道内外の参加者を迎える。' },
+];
+---
+<Base title="FOSS4G Hokkaido を十勝へ" description="カチテクの当面の目標：FOSS4G Hokkaido を十勝で開催する">
+  <h1>FOSS4G Hokkaido を十勝へ</h1>
+  <div class="prose">
+    <p class="lead">
+      カチテクの当面の目標は、FOSS4G Hokkaido を十勝で開催することです。
+    </p>
+    <p>
+      FOSS4G Hokkaido は、オープンソースの地理空間技術を使う人たちが北海道で集まるイベントで、これまで主に札幌で開かれてきました。ハンズオンと発表を通じて、初めての人から実務で使う人までが同じ場で学べるのが特徴です。
+    </p>
+    <p>
+      十勝は、畑作・酪農、森林、河川、防災など、地理空間情報が直接役に立つ題材が身近にある地域です。ここで開催できれば、十勝の人が FOSS4G に触れる機会になり、道内外の参加者にとっても札幌とは違う現場を見る機会になります。
+    </p>
+    <p>
+      ただし、開催には地元に担い手と実績が必要です。カチテクでは次の順番で準備を進めます。
+    </p>
+  </div>
+
+  <h2>進め方</h2>
+  <ol class="steps">
+    {steps.map((s, i) => (
+      <li class={i < current ? 'done' : i === current ? 'now' : ''}>
+        <div class="num">{i + 1}</div>
+        <div>
+          <h3>{s.title}{i === current && <span class="badge">いまここ</span>}</h3>
+          <p>{s.body}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <h2>協力してほしいこと</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>こんな人・団体</th><th>お願いしたいこと</th></tr></thead>
+      <tbody>
+        <tr><td>FOSS4G を使っている人、使ってみたい人</td><td>勉強会への参加、ハンズオンの講師、発表</td></tr>
+        <tr><td>一緒に運営したい人</td><td>企画、当日の運営、広報、このサイトの更新</td></tr>
+        <tr><td>会場を持っている団体</td><td>勉強会やハンズオンの会場提供</td></tr>
+        <tr><td>企業・自治体・教育機関</td><td>データの提供、題材の持ち込み、開催時の協賛や後援の検討</td></tr>
+        <tr><td>FOSS4G Hokkaido の関係者</td><td>開催に向けた助言</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    関心を持っていただけたら、<a href="https://github.com/tokachitech/website/issues/new">GitHub の Issue</a> で声をかけてください。
+    <a href={u('/join/')}>参加方法</a>もあわせてご覧ください。
+  </p>
+</Base>
+<style>
+  .steps { list-style: none; padding: 0; margin: 0; max-width: 44rem; }
+  .steps li { display: grid; grid-template-columns: 2.4rem 1fr; gap: 1rem; padding: 0.4rem 0 0.8rem; position: relative; }
+  .steps li:not(:last-child)::before { content: ''; position: absolute; left: 1.15rem; top: 2.6rem; bottom: -0.2rem; width: 2px; background: var(--line); }
+  .num { width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; border: 2px solid var(--line); background: var(--surface); color: var(--muted); }
+  .done .num { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .now .num { border-color: var(--soil); color: var(--soil); }
+  .steps h3 { margin: 0.35rem 0 0.2rem; }
+  .steps p { margin: 0; }
+  .badge { font-size: 0.75rem; font-weight: 700; color: #fff; background: var(--soil); border-radius: 999px; padding: 0.05rem 0.55rem; margin-left: 0.6rem; vertical-align: 0.15em; }
+</style>

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { u } from '../lib/url';
 
 const tools = [
   { name: 'QGIS', url: 'https://qgis.org/', desc: 'デスクトップGIS。データの閲覧・編集・分析・地図作成まで一通りこなせる。最初の一本に。' },
@@ -24,14 +25,10 @@ const data = [
   <h1>FOSS4G とオープンデータ</h1>
   <div class="prose">
     <p class="lead">
-      FOSS4G（Free and Open Source Software for Geospatial）は、地理空間情報を扱うオープンソースソフトウェアの総称であり、
-      それを使う人たちが集まる国際カンファレンスの名前でもあります。
+      FOSS4G（Free and Open Source Software for Geospatial）は、地理空間情報を扱うオープンソースソフトウェアの総称であり、それを使う人たちが集まる国際カンファレンスの名前でもあります。
     </p>
     <p>
-      十勝は畑・森林・河川・市街地が広い範囲に広がり、地図やデータで考えると見えてくることが多い地域です。
-      ライセンス費用がかからず、中身を確認でき、誰でも改良に加われる FOSS4G は、
-      会社や自治体、学生、個人が同じ道具で一緒に取り組むための共通基盤になります。
-      カチテクではこれらのツールとオープンデータを、地域の課題を考える材料として使っていきます。
+      十勝は畑・森林・河川・市街地が広い範囲に広がり、地図やデータで考えると見えてくることが多い地域です。ライセンス費用がかからず、中身を確認でき、誰でも改良に加われる FOSS4G は、会社や自治体、学生、個人が同じ道具で一緒に取り組むための共通基盤になります。カチテクではこれらのツールとオープンデータを、地域の課題を考える材料として使っていきます。
     </p>
   </div>
 
@@ -60,7 +57,7 @@ const data = [
   <ul>
     <li><a href="https://www.osgeo.org/">OSGeo Foundation</a>：FOSS4G を支える国際的な財団</li>
     <li><a href="https://www.osgeo.jp/">OSGeo 財団日本支部</a>：国内の FOSS4G 普及活動、FOSS4G Japan などのイベント</li>
-    <li>FOSS4G Hokkaido：北海道で開かれている FOSS4G のイベント</li>
+    <li>FOSS4G Hokkaido：北海道で開かれている FOSS4G のイベント。カチテクは<a href={u('/foss4g-hokkaido/')}>十勝での開催</a>を目指しています</li>
     <li><a href="https://openstreetmap.jp/">OpenStreetMap Japan</a>：国内の OSM コミュニティ</li>
   </ul>
 </Base>
