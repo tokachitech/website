@@ -1,0 +1,124 @@
+---
+import { getCollection } from 'astro:content';
+import { u, formatDate } from '../lib/url';
+
+interface Props {
+  height?: string;
+  controls?: boolean;
+}
+const { height = '480px', controls = true } = Astro.props;
+
+const events = (await getCollection('events'))
+  .filter((e) => e.data.location)
+  .map((e) => ({
+    type: 'Feature' as const,
+    geometry: { type: 'Point' as const, coordinates: e.data.location! },
+    properties: {
+      name: e.data.title,
+      date: formatDate(e.data.date),
+      venue: e.data.venue,
+      href: u(`/events/${e.id}/`),
+      past: e.data.date.getTime() < Date.now(),
+    },
+  }));
+const eventsGeoJSON = JSON.stringify({ type: 'FeatureCollection', features: events });
+---
+<div class="map-wrap">
+  <div class="map" style={`height:${height}`} data-events={eventsGeoJSON} data-places={u('/data/places.geojson')} data-controls={controls ? '1' : '0'}></div>
+  {controls && (
+    <fieldset class="basemap">
+      <legend>背景地図</legend>
+      <label><input type="radio" name="basemap" value="pale" checked /> 淡色</label>
+      <label><input type="radio" name="basemap" value="std" /> 標準</label>
+      <label><input type="radio" name="basemap" value="photo" /> 写真</label>
+    </fieldset>
+  )}
+</div>
+
+<script>
+  import maplibregl from 'maplibre-gl';
+  import 'maplibre-gl/dist/maplibre-gl.css';
+
+  const GSI = 'https://cyberjapandata.gsi.go.jp/xyz';
+  const ATTR = '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>';
+  const basemaps: Record<string, { url: string; maxzoom: number }> = {
+    pale: { url: `${GSI}/pale/{z}/{x}/{y}.png`, maxzoom: 18 },
+    std: { url: `${GSI}/std/{z}/{x}/{y}.png`, maxzoom: 18 },
+    photo: { url: `${GSI}/seamlessphoto/{z}/{x}/{y}.jpg`, maxzoom: 18 },
+  };
+
+  const esc = (s: unknown) =>
+    String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  for (const el of document.querySelectorAll<HTMLElement>('.map')) {
+    const events = JSON.parse(el.dataset.events ?? '{"type":"FeatureCollection","features":[]}');
+    const map = new maplibregl.Map({
+      container: el,
+      // 十勝平野がおさまる範囲（横長の小さな地図では帯広周辺に寄せる）
+      ...(el.clientWidth / el.clientHeight > 1.8
+        ? { center: [143.2, 42.92] as [number, number], zoom: 9.3 }
+        : { bounds: [[142.55, 42.35], [143.85, 43.45]] as [[number, number], [number, number]], fitBoundsOptions: { padding: 10 } }),
+      cooperativeGestures: el.dataset.controls !== '1',
+      style: {
+        version: 8,
+        sources: {
+          base: { type: 'raster', tiles: [basemaps.pale.url], tileSize: 256, maxzoom: 18, attribution: ATTR },
+        },
+        layers: [{ id: 'base', type: 'raster', source: 'base' }],
+      },
+    });
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+    map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
+
+    map.on('load', () => {
+      map.addSource('places', { type: 'geojson', data: el.dataset.places! });
+      map.addSource('events', { type: 'geojson', data: events });
+      map.addLayer({
+        id: 'places', type: 'circle', source: 'places',
+        paint: { 'circle-radius': 6, 'circle-color': '#8a5a2b', 'circle-stroke-width': 2, 'circle-stroke-color': '#fff' },
+      });
+      map.addLayer({
+        id: 'events', type: 'circle', source: 'events',
+        paint: {
+          'circle-radius': 8,
+          'circle-color': ['case', ['get', 'past'], '#9aa59c', '#2f6b3a'],
+          'circle-stroke-width': 2, 'circle-stroke-color': '#fff',
+        },
+      });
+
+      const popup = (layer: string, html: (p: Record<string, any>) => string) => {
+        map.on('click', layer, (e) => {
+          const f = e.features?.[0];
+          if (!f || f.geometry.type !== 'Point') return;
+          new maplibregl.Popup({ maxWidth: '260px' })
+            .setLngLat(f.geometry.coordinates as [number, number])
+            .setHTML(html(f.properties ?? {}))
+            .addTo(map);
+        });
+        map.on('mouseenter', layer, () => (map.getCanvas().style.cursor = 'pointer'));
+        map.on('mouseleave', layer, () => (map.getCanvas().style.cursor = ''));
+      };
+      popup('events', (p) =>
+        `<strong><a href="${esc(p.href)}">${esc(p.name)}</a></strong><br>${esc(p.date)}<br>${esc(p.venue)}`);
+      popup('places', (p) =>
+        `<strong>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}</strong>` +
+        (p.category ? `<br><small>${esc(p.category)}</small>` : '') +
+        (p.description ? `<br>${esc(p.description)}` : ''));
+    });
+
+    el.parentElement?.querySelectorAll<HTMLInputElement>('input[name="basemap"]').forEach((r) =>
+      r.addEventListener('change', () => {
+        const src = map.getSource('base') as maplibregl.RasterTileSource;
+        src.setTiles([basemaps[r.value].url]);
+      }),
+    );
+  }
+</script>
+
+<style>
+  .map-wrap { position: relative; }
+  .map { width: 100%; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #e9e7df; }
+  .basemap { display: flex; gap: 1rem; flex-wrap: wrap; border: none; padding: 0.5rem 0 0; margin: 0; font-size: 0.9rem; }
+  .basemap legend { float: left; margin-right: 0.5rem; color: var(--muted); padding: 0; }
+  :global(.maplibregl-popup-content) { color: #1f2a22; font-size: 0.9rem; line-height: 1.6; }
+</style>

@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import EventList from '../components/EventList.astro';
+import CommunityMap from '../components/CommunityMap.astro';
+import { getEvents } from '../lib/events';
+import { u } from '../lib/url';
+
+const { upcoming } = await getEvents();
+---
+<Base>
+  <section class="hero">
+    <p class="eyebrow">Tokachi Tech Community</p>
+    <h1>カチテクは、十勝のテクノロジーコミュニティです。</h1>
+    <p class="lead">
+      十勝で技術に関わる人、関心がある人が、会社や立場をこえて集まり、学び、手を動かす場です。
+      オープンソースの地理空間技術（FOSS4G）とオープンデータを共通の道具に、
+      農業・環境・まちづくりといった十勝の題材に取り組みます。
+    </p>
+    <p class="actions">
+      <a class="btn" href={u('/join/')}>参加する</a>
+      <a class="btn ghost" href={u('/events/')}>イベントを見る</a>
+    </p>
+  </section>
+
+  <h2>活動内容</h2>
+  <div class="grid">
+    <div>
+      <h3>勉強会・ハンズオン</h3>
+      <p>QGIS、PostGIS、MapLibre などを実際に触りながら学びます。初めての人向けの回も設けます。</p>
+    </div>
+    <div>
+      <h3>もくもく会・作品づくり</h3>
+      <p>地域のオープンデータを使って、地図やツールを作ります。作ったものはできるだけ公開します。</p>
+    </div>
+    <div>
+      <h3>マッピング</h3>
+      <p>OpenStreetMap への入力会など、十勝の地図をみんなで育てる活動を行います。</p>
+    </div>
+    <div>
+      <h3>外へ発信する</h3>
+      <p>FOSS4G 関連のイベントや他地域のコミュニティへの参加・発表を通じて、十勝の取り組みを外へ伝えます。</p>
+    </div>
+  </div>
+
+  <h2>次のイベント</h2>
+  {upcoming.length > 0 ? (
+    <EventList events={upcoming.slice(0, 3)} />
+  ) : (
+    <p class="muted">
+      現在予定しているイベントはありません。やってみたい企画があれば
+      <a href="https://github.com/tokachitech/website/issues/new">GitHub の Issue</a> で提案してください。
+    </p>
+  )}
+  <p><a href={u('/events/')}>イベント一覧へ</a></p>
+
+  <h2>コミュニティマップ</h2>
+  <p>イベントの会場や、参加者が紹介したい十勝の場所を地図にまとめています。地図データの追加も GitHub から誰でも提案できます。</p>
+  <CommunityMap height="360px" controls={false} />
+  <p><a href={u('/map/')}>大きな地図で見る</a></p>
+</Base>
+
+<style>
+  .hero { padding: 1.5rem 0 1rem; }
+  .eyebrow { color: var(--soil); font-weight: 700; letter-spacing: 0.08em; font-size: 0.85rem; margin: 0 0 0.5rem; }
+  .actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0 2rem; }
+  .grid h3 { margin-top: 0.8rem; }
+  .grid p { margin: 0.2rem 0 0.8rem; }
+</style>

@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/url';
+---
+<Base title="ページが見つかりません">
+  <h1>ページが見つかりません</h1>
+  <p>URL が変わったか、ページが削除された可能性があります。<a href={u('/')}>トップページ</a>へ戻ってください。</p>
+</Base>

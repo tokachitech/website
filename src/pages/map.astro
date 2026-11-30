@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import CommunityMap from '../components/CommunityMap.astro';
+---
+<Base title="コミュニティマップ" description="カチテクのイベント会場や、参加者が紹介する十勝の場所の地図">
+  <h1>コミュニティマップ</h1>
+  <p class="lead">イベントの会場や、参加者が紹介したい十勝の場所をまとめた地図です。</p>
+  <p class="legend">
+    <span><i style="background:#2f6b3a"></i>これからのイベント</span>
+    <span><i style="background:#9aa59c"></i>過去のイベント</span>
+    <span><i style="background:#8a5a2b"></i>紹介された場所</span>
+  </p>
+  <CommunityMap height="min(70vh, 640px)" />
+
+  <h2>場所を追加する</h2>
+  <div class="prose">
+    <p>
+      コワーキングスペース、勉強会に使える会場、地図づくりの題材になる場所など、紹介したい場所があれば
+      <a href="https://github.com/tokachitech/website/blob/main/public/data/places.geojson"><code>public/data/places.geojson</code></a>
+      に追記する Pull Request を送ってください。GeoJSON の書き方がわからなければ、Issue に場所と説明を書いてもらえれば代わりに登録します。
+    </p>
+    <pre><code>{`{
+  "type": "Feature",
+  "geometry": { "type": "Point", "coordinates": [143.1964, 42.9177] },
+  "properties": {
+    "name": "場所の名前",
+    "category": "会場 / コワーキング / 題材 など",
+    "description": "ひとことの説明",
+    "url": "https://example.com/"
+  }
+}`}</code></pre>
+    <p class="muted">座標は [経度, 緯度] の順です。地理院地図で地点を右クリックすると緯度経度を確認できます。データは CC BY 4.0 で公開します。</p>
+  </div>
+</Base>
+<style>
+  .legend { display: flex; gap: 1.2rem; flex-wrap: wrap; font-size: 0.9rem; color: var(--muted); }
+  .legend i { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 50%; margin-right: 0.35rem; vertical-align: -0.05em; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+</style>

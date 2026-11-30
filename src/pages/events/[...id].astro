@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { u, formatDateTime } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const events = await getCollection('events');
+  return events.map((e) => ({ params: { id: e.id }, props: { event: e } }));
+}
+const { event } = Astro.props;
+const { Content } = await render(event);
+const d = event.data;
+const gsi = d.location ? `https://maps.gsi.go.jp/#17/${d.location[1]}/${d.location[0]}/` : null;
+---
+<Base title={d.title} description={d.summary}>
+  <p><a href={u('/events/')}>← イベント一覧</a></p>
+  <h1>{d.title}</h1>
+  <div class="table-scroll">
+    <table class="info">
+      <tbody>
+        <tr><th>日時</th><td>{formatDateTime(d.date, d.endDate)}</td></tr>
+        <tr><th>会場</th><td>{d.online ? 'オンライン' : d.venue}{gsi && <> （<a href={gsi}>地理院地図で見る</a>）</>}</td></tr>
+        {d.url && <tr><th>申込</th><td><a href={d.url}>{d.url}</a></td></tr>}
+        {d.tags.length > 0 && <tr><th>タグ</th><td>{d.tags.map((t) => <span class="tag">{t}</span>)}</td></tr>}
+      </tbody>
+    </table>
+  </div>
+  <div class="prose"><Content /></div>
+</Base>
+<style>
+  .info { max-width: 44rem; margin-bottom: 1.5rem; }
+  .info th { width: 5rem; }
+</style>
