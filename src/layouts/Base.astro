@@ -9,8 +9,23 @@ interface Props {
 const { title, description = '十勝のテクノロジーコミュニティ「カチテク」。オープンソースと地理空間情報を軸に、学び合い・つくり合う場です。' } = Astro.props;
 const fullTitle = title ? `${title} | カチテク` : 'カチテク | 十勝のテックコミュニティ';
 const path = Astro.url.pathname;
+
+// GitHub Pages ではレスポンスヘッダを設定できないため meta で CSP を指定する。
+// 外部への通信は地理院タイルのみ許可。MapLibre は blob: の Web Worker を使う。
+const GSI = 'https://cyberjapandata.gsi.go.jp';
+const csp = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob: ${GSI}`,
+  `connect-src 'self' ${GSI}`,
+  'worker-src blob:',
+  'child-src blob:',
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'none'",
+].join('; ');
 const nav = [
-  { href: u('/foss4g-hokkaido/'), label: 'FOSS4G Hokkaido を十勝へ' },
   { href: u('/events/'), label: 'イベント' },
   { href: u('/map/'), label: 'マップ' },
   { href: u('/foss4g/'), label: 'FOSS4Gとは' },
@@ -22,6 +37,8 @@ const nav = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={fullTitle} />

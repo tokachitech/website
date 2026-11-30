@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import { u } from '../lib/url';
 
 const tools = [
   { name: 'QGIS', url: 'https://qgis.org/', desc: 'デスクトップGIS。データの閲覧・編集・分析・地図作成まで一通りこなせる。最初の一本に。' },
@@ -57,7 +56,6 @@ const data = [
   <ul>
     <li><a href="https://www.osgeo.org/">OSGeo Foundation</a>：FOSS4G を支える国際的な財団</li>
     <li><a href="https://www.osgeo.jp/">OSGeo 財団日本支部</a>：国内の FOSS4G 普及活動、FOSS4G Japan などのイベント</li>
-    <li>FOSS4G Hokkaido：北海道で開かれている FOSS4G のイベント。カチテクは<a href={u('/foss4g-hokkaido/')}>十勝での開催</a>を目指しています</li>
     <li><a href="https://openstreetmap.jp/">OpenStreetMap Japan</a>：国内の OSM コミュニティ</li>
   </ul>
 </Base>
