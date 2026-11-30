@@ -6,8 +6,8 @@ interface Props {
   title?: string;
   description?: string;
 }
-const { title, description = '十勝のテクノロジーコミュニティ「カチテク」。オープンソースと地理空間情報を軸に、学び合い・つくり合う場です。' } = Astro.props;
-const fullTitle = title ? `${title} | カチテク` : 'カチテク | 十勝のテックコミュニティ';
+const { title, description = '十勝のIT勉強会「カチテク」。農業・食・宇宙など、仕事や立場のちがう人が「テック」を共通の話題に集まります。' } = Astro.props;
+const fullTitle = title ? `${title} | カチテク` : 'カチテク | 十勝のIT勉強会';
 const path = Astro.url.pathname;
 
 // GitHub Pages ではレスポンスヘッダを設定できないため meta で CSP を指定する。
@@ -28,7 +28,7 @@ const csp = [
 const nav = [
   { href: u('/events/'), label: 'イベント' },
   { href: u('/map/'), label: 'マップ' },
-  { href: u('/foss4g/'), label: 'FOSS4Gとは' },
+  { href: u('/foss4g/'), label: '地図・衛星データ' },
   { href: u('/join/'), label: '参加する' },
 ];
 ---

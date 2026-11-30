@@ -11,6 +11,12 @@ const tools = [
   { name: 'GeoServer', url: 'https://geoserver.org/', desc: 'WMS / WFS などの標準規格で地理空間データを配信するサーバ。' },
 ];
 
+const satellite = [
+  { name: 'Copernicus Data Space Ecosystem', org: '欧州宇宙機関（ESA）ほか', url: 'https://dataspace.copernicus.eu/', desc: 'Sentinel-2 などの衛星画像を無料で検索・ダウンロードできる。畑の生育状況を見る練習に向く。' },
+  { name: 'G-Portal', org: 'JAXA', url: 'https://gportal.jaxa.jp/', desc: 'JAXA の地球観測衛星データの提供サイト。' },
+  { name: 'Tellus', org: '', url: 'https://www.tellusxdp.com/', desc: '国内の衛星データプラットフォーム。ブラウザ上で衛星データを扱える。' },
+];
+
 const data = [
   { name: '地理院タイル・地理院地図', org: '国土地理院', url: 'https://maps.gsi.go.jp/development/ichiran.html', desc: '地形図、空中写真、標高など。このサイトの背景地図。' },
   { name: '国土数値情報', org: '国土交通省', url: 'https://nlftp.mlit.go.jp/ksj/', desc: '行政区域、土地利用、河川、施設など、国土の基礎データ。' },
@@ -20,8 +26,8 @@ const data = [
   { name: 'OpenStreetMap', org: '', url: 'https://www.openstreetmap.org/', desc: '誰でも編集できる自由な世界地図。ODbL で利用できる。' },
 ];
 ---
-<Base title="FOSS4G" description="FOSS4G（オープンソースの地理空間技術）とオープンデータの紹介">
-  <h1>FOSS4G とオープンデータ</h1>
+<Base title="地図・衛星データ" description="十勝で使える無料の地図ソフト（FOSS4G）、衛星データ、オープンデータの紹介">
+  <h1>地図・衛星データ</h1>
   <div class="prose">
     <p class="lead">
       FOSS4G（Free and Open Source Software for Geospatial）は、地理空間情報を扱うオープンソースソフトウェアの総称であり、それを使う人たちが集まる国際カンファレンスの名前でもあります。
@@ -37,6 +43,16 @@ const data = [
       <thead><tr><th>名前</th><th>概要</th></tr></thead>
       <tbody>
         {tools.map((t) => <tr><td><a href={t.url}>{t.name}</a></td><td>{t.desc}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>衛星データ</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>名前</th><th>提供</th><th>概要</th></tr></thead>
+      <tbody>
+        {satellite.map((d) => <tr><td><a href={d.url}>{d.name}</a></td><td>{d.org || '—'}</td><td>{d.desc}</td></tr>)}
       </tbody>
     </table>
   </div>
