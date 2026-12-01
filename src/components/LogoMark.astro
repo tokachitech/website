@@ -1,0 +1,18 @@
+---
+// 区画マーク。インク色は currentColor に追従し、ライムの1区画は固定色。
+interface Props { size?: number; class?: string; }
+const { size = 32, class: cls } = Astro.props;
+const s = 24, g = 5, off = (100 - (3 * s + 2 * g)) / 2;
+const cells = [0, 1, 2].flatMap((j) => [0, 1, 2].map((i) => ({ i, j })));
+---
+<svg class={cls} width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
+  <g transform="translate(50 50) rotate(-12) scale(.95) translate(-50 -50)">
+    {cells.map(({ i, j }) => (
+      <rect
+        x={off + i * (s + g)} y={off + j * (s + g)} width={s} height={s} rx="2.5"
+        fill={i === 2 && j === 0 ? '#c8f03c' : 'currentColor'}
+        opacity={i === 2 && j === 0 ? 1 : (i + j) % 2 ? 0.72 : 1}
+      />
+    ))}
+  </g>
+</svg>

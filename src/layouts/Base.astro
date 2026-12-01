@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { u } from '../lib/url';
+import LogoMark from '../components/LogoMark.astro';
 
 interface Props {
   title?: string;
@@ -45,6 +46,13 @@ const nav = [
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={new URL(path, Astro.site)} />
+    <meta property="og:image" content={new URL(u('/og.png'), Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="カチテク" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
     <link rel="icon" href={u('/favicon.svg')} type="image/svg+xml" />
     <slot name="head" />
   </head>
@@ -53,7 +61,7 @@ const nav = [
     <header class="site-header">
       <div class="wrap bar">
         <a class="brand" href={u('/')}>
-          <img src={u('/favicon.svg')} alt="" width="30" height="30" />
+          <LogoMark size={34} />
           <span class="brand-name">カチテク</span>
           <span class="brand-sub">Tokachi Tech</span>
         </a>
@@ -83,7 +91,7 @@ const nav = [
             <a href="https://github.com/tokachitech/website">GitHub</a>
           </nav>
         </div>
-        <p class="wordmark" aria-hidden="true">KACHITECH</p>
+        <p class="wordmark" aria-hidden="true"><LogoMark class="wm-mark" size={200} />KACHITECH</p>
         <div class="foot-meta">
           <span>42.92°N 143.20°E — Obihiro, Tokachi</span>
           <span>Source: MIT License · 地図: <a href="https://maps.gsi.go.jp/development/ichiran.html">地理院タイル</a> / <a href="https://maplibre.org/">MapLibre</a> · No tracking</span>
@@ -130,9 +138,11 @@ const nav = [
   .site-footer nav a { text-decoration: none; font-weight: 700; opacity: 0.85; }
   .site-footer nav a:hover { opacity: 1; color: var(--lime); }
   .wordmark {
-    font-weight: 800; font-size: clamp(3.5rem, 17.5vw, 15rem); letter-spacing: -0.06em; line-height: 0.85;
+    font-weight: 800; font-size: clamp(2.6rem, 12.8vw, 11rem); letter-spacing: -0.06em; line-height: 0.85;
     margin: 3rem 0 1.5rem; color: var(--lime); white-space: nowrap;
   }
+  .wordmark { display: flex; align-items: center; gap: 0.12em; }
+  .wordmark :global(.wm-mark) { width: 0.8em; height: 0.8em; flex-shrink: 0; color: #edeee6; }
   .foot-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; font-family: var(--mono); font-size: 0.72rem; opacity: 0.6; letter-spacing: 0.03em; }
   @media (max-width: 640px) { .foot-grid { grid-template-columns: 1fr; } }
 </style>
