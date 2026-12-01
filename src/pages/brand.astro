@@ -15,6 +15,14 @@ const logos: Item[] = [
   { file: b('kachitech-mark-food.svg'), name: 'マーク（食）', spec: 'SVG', bg: 'food' },
   { file: u('/favicon.svg'), name: 'アイコン', spec: 'SVG', bg: 'light' },
 ];
+const mascot: Item[] = [
+  { file: b('kachitech-naumann-logo.png'), name: 'ロゴ（明るい背景用）', spec: 'PNG・背景透過', bg: 'light' },
+  { file: b('kachitech-naumann-logo-dark.png'), name: 'ロゴ（暗い背景用）', spec: 'PNG・背景透過', bg: 'dark' },
+  { file: b('kachitech-naumann-icon-800.png'), name: 'アイコン', spec: 'PNG・800×800', bg: 'light' },
+  { file: b('kachitech-naumann.svg'), name: 'マスコット（明るい背景用）', spec: 'SVG', bg: 'light' },
+  { file: b('kachitech-naumann-dark.svg'), name: 'マスコット（暗い背景用）', spec: 'SVG', bg: 'dark' },
+  { file: b('kachitech-naumann-icon.svg'), name: 'アイコン', spec: 'SVG', bg: 'light' },
+];
 const themes = [
   { key: 'field', label: '農業', note: '十勝の畑のパッチワーク' },
   { key: 'space', label: '宇宙', note: '星空と軌道、衛星から見た地表' },
@@ -40,6 +48,20 @@ const fname = (f: string) => f.split('/').pop()!.replace(/^favicon\.svg$/, 'kach
   <h2>ロゴ・マーク</h2>
   <div class="kit">
     {logos.map((it) => (
+      <figure class="item">
+        <div class:list={['preview', it.bg]}><img src={it.file} alt={it.name} loading="lazy" /></div>
+        <figcaption>
+          <div><strong>{it.name}</strong><span class="spec">{it.spec}</span></div>
+          <a class="dl" href={it.file} download={fname(it.file)}>ダウンロード</a>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <h2>マスコット：ナウマンゾウ<span class="note">十勝・幕別町忠類で化石が見つかったナウマンゾウがモチーフ</span></h2>
+  <p class="muted">胴体はロゴと同じ3×3の区画です。ステッカーや SNS のアイコンなど、親しみやすさを出したい場面で使ってください。メインのロゴの代わりではなく、添えて使うサブロゴです。</p>
+  <div class="kit">
+    {mascot.map((it) => (
       <figure class="item">
         <div class:list={['preview', it.bg]}><img src={it.file} alt={it.name} loading="lazy" /></div>
         <figcaption>
