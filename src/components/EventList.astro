@@ -1,9 +1,10 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import { u } from '../lib/url';
+import type { Ev } from '../lib/events';
 
-interface Props { events: CollectionEntry<'events'>[]; }
-const { events } = Astro.props;
+interface Props { events: Ev[]; past?: boolean; }
+const { events, past = false } = Astro.props;
+const t = new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit' });
+const fmtTime = (s: Date, e?: Date) => `${t.format(s)}${e ? `〜${t.format(e)}` : ''}`;
 const parts = (d: Date) => {
   const f = new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short' });
   const o = Object.fromEntries(f.formatToParts(d).map((p) => [p.type, p.value]));
@@ -12,18 +13,17 @@ const parts = (d: Date) => {
 ---
 <ul class="events">
   {events.map((e) => {
-    const d = parts(e.data.date);
+    const d = parts(e.start);
     return (
       <li class="reveal">
-        <a href={u(`/events/${e.id}/`)}>
+        <a href={e.url} target="_blank" rel="noopener">
           <div class="date"><span class="y">{d.y}</span><span class="md">{d.md}</span><span class="w">{d.w}</span></div>
           <div class="body">
-            <h3>{e.data.title}</h3>
-            <p class="meta">{e.data.online ? 'オンライン' : e.data.venue}</p>
-            <p class="summary">{e.data.summary}</p>
-            <div>{e.data.tags.map((t) => <span class="tag">{t}</span>)}</div>
+            <h3>{e.title}</h3>
+            <p class="meta">{fmtTime(e.start, e.end)}　{e.place}</p>
+            <p class="src">{past ? 'connpass で見る' : 'connpass で詳細を見る・申し込む'}</p>
           </div>
-          <span class="go" aria-hidden="true">→</span>
+          <span class="go" aria-hidden="true">↗</span>
         </a>
       </li>
     );
@@ -40,7 +40,7 @@ const parts = (d: Date) => {
   .w { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
   h3 { margin: 0.2rem 0 0.3rem; font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 900; }
   .meta { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin: 0; }
-  .summary { margin: 0.4rem 0 0.6rem; }
+  .src { margin: 0.5rem 0 0; font-size: 0.85rem; font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
   .go { font-family: var(--mono); font-size: 1.5rem; align-self: center; transition: transform 0.2s ease; }
   .events a:hover .go { transform: translateX(4px); }
   @media (max-width: 600px) { .events a { grid-template-columns: 1fr; gap: 0.3rem; } .go { display: none; } }

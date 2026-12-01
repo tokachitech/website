@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # connpass のイベントを取り込み直すため、定期的に再ビルドする（日本時間 0:17 / 6:17 / 12:17 / 18:17）
+  schedule:
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 
 permissions:

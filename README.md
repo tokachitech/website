@@ -19,14 +19,14 @@ npm run dev      # http://localhost:4321/website/
 npm run build    # dist/ に出力
 ```
 
-## コンテンツの追加
+## イベント情報
 
-| 追加するもの | 場所 |
-| --- | --- |
-| イベント | `src/content/events/` に Markdown を1ファイル追加（`_template.md` を参照）。`location` を入れるとマップに表示 |
-| マップの場所 | `public/data/places.geojson` に Point Feature を追記（座標は [経度, 緯度]） |
+イベントはこのリポジトリでは管理しません。[connpass のグループ](https://tokachitech.connpass.com/) にイベントを登録すると、ビルド時にグループのフィード（Atom）から取り込まれ、トップ・イベント一覧・マップに表示されます。
+
+- 会場の住所は国土地理院の住所検索 API で座標に変換してマップに表示
+- GitHub Actions で6時間ごとに再ビルドするため、connpass への登録から最大6時間で反映（すぐ反映したいときは Actions の「Deploy to GitHub Pages」を手動実行）
+- Peatix は公式の取得手段がないため取り込み対象外。Peatix で受け付ける場合も、connpass にイベントページを作成し、申込先として Peatix を案内する
 
 ## ライセンス
 
 - ソースコード: MIT License
-- `public/data/` の地図データ: CC BY 4.0

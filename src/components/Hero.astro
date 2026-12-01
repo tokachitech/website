@@ -1,9 +1,9 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import type { Ev } from '../lib/events';
 import { u, formatDateTime } from '../lib/url';
 import { PEATIX, CONNPASS } from '../lib/site';
 
-interface Props { next?: CollectionEntry<'events'>; }
+interface Props { next?: Ev; }
 const { next } = Astro.props;
 ---
 <section class="hero" aria-labelledby="hero-title">
@@ -26,12 +26,11 @@ const { next } = Astro.props;
       <p class="next-label"><span class="dot" aria-hidden="true"></span>Next Event</p>
       {next ? (
         <>
-          <p class="next-date">{formatDateTime(next.data.date, next.data.endDate)}</p>
-          <p class="next-title"><a href={u(`/events/${next.id}/`)}>{next.data.title}</a></p>
-          <p class="next-venue">{next.data.online ? 'オンライン' : next.data.venue}</p>
+          <p class="next-date">{formatDateTime(next.start, next.end)}</p>
+          <p class="next-title"><a href={next.url} target="_blank" rel="noopener">{next.title}</a></p>
+          <p class="next-venue">{next.place}</p>
           <p class="next-actions">
-            {next.data.url && <a class="btn small" href={next.data.url} target="_blank" rel="noopener">申し込む</a>}
-            <a class="more" href={u(`/events/${next.id}/`)}>詳細</a>
+            <a class="btn small" href={next.url} target="_blank" rel="noopener">詳細・申し込み</a>
           </p>
         </>
       ) : (

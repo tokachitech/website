@@ -1,6 +1,6 @@
 ---
-import { getCollection } from 'astro:content';
-import { u, formatDate } from '../lib/url';
+import { formatDate } from '../lib/url';
+import { getEvents } from '../lib/events';
 
 interface Props {
   height?: string;
@@ -8,23 +8,23 @@ interface Props {
 }
 const { height = '480px', controls = true } = Astro.props;
 
-const events = (await getCollection('events'))
-  .filter((e) => e.data.location)
+const events = (await getEvents()).all
+  .filter((e) => e.location)
   .map((e) => ({
     type: 'Feature' as const,
-    geometry: { type: 'Point' as const, coordinates: e.data.location! },
+    geometry: { type: 'Point' as const, coordinates: e.location! },
     properties: {
-      name: e.data.title,
-      date: formatDate(e.data.date),
-      venue: e.data.venue,
-      href: u(`/events/${e.id}/`),
-      past: e.data.date.getTime() < Date.now(),
+      name: e.title,
+      date: formatDate(e.start),
+      venue: e.place,
+      href: e.url,
+      past: (e.end ?? e.start).getTime() < Date.now(),
     },
   }));
 const eventsGeoJSON = JSON.stringify({ type: 'FeatureCollection', features: events });
 ---
 <div class="map-wrap">
-  <div class="map" data-community-map style={`height:${height}`} data-events={eventsGeoJSON} data-places={u('/data/places.geojson')} data-controls={controls ? '1' : '0'}></div>
+  <div class="map" data-community-map style={`height:${height}`} data-events={eventsGeoJSON} data-controls={controls ? '1' : '0'}></div>
   {controls && (
     <fieldset class="basemap">
       <legend>背景地図</legend>
@@ -83,12 +83,7 @@ const eventsGeoJSON = JSON.stringify({ type: 'FeatureCollection', features: even
     map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
 
     map.on('load', () => {
-      map.addSource('places', { type: 'geojson', data: el.dataset.places! });
       map.addSource('events', { type: 'geojson', data: events });
-      map.addLayer({
-        id: 'places', type: 'circle', source: 'places',
-        paint: { 'circle-radius': 6, 'circle-color': '#a0643a', 'circle-stroke-width': 2, 'circle-stroke-color': '#fff' },
-      });
       map.addLayer({
         id: 'events', type: 'circle', source: 'events',
         paint: {
@@ -111,11 +106,7 @@ const eventsGeoJSON = JSON.stringify({ type: 'FeatureCollection', features: even
         map.on('mouseleave', layer, () => (map.getCanvas().style.cursor = ''));
       };
       popup('events', (p) =>
-        `<strong><a href="${esc(p.href)}">${esc(p.name)}</a></strong><br>${esc(p.date)}<br>${esc(p.venue)}`);
-      popup('places', (p) =>
-        `<strong>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name)}</strong>` +
-        (p.category ? `<br><small>${esc(p.category)}</small>` : '') +
-        (p.description ? `<br>${esc(p.description)}` : ''));
+        `<strong><a href="${esc(p.href)}" target="_blank" rel="noopener">${esc(p.name)}</a></strong><br>${esc(p.date)}<br>${esc(p.venue)}`);
     });
 
     el.parentElement?.querySelectorAll<HTMLInputElement>('input[name="basemap"]').forEach((r) =>
