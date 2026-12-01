@@ -5,6 +5,7 @@ import Marquee from '../components/Marquee.astro';
 import TileMosaic from '../components/TileMosaic.astro';
 import EventList from '../components/EventList.astro';
 import CommunityMap from '../components/CommunityMap.astro';
+import FollowLinks from '../components/FollowLinks.astro';
 import { getEvents } from '../lib/events';
 import { u } from '../lib/url';
 
@@ -91,9 +92,10 @@ const { upcoming } = await getEvents();
     ) : (
       <div class="empty reveal">
         <p class="empty-big">日程調整中</p>
-        <p class="muted">第1回の日程が決まりしだい、ここに掲載します。</p>
+        <p class="muted">第1回の日程が決まりしだい、ここと Peatix・connpass でお知らせします。</p>
       </div>
     )}
+    <FollowLinks />
   </section>
 
   <section aria-labelledby="map-title">

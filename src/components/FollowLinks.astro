@@ -1,0 +1,28 @@
+---
+import { PEATIX, CONNPASS } from '../lib/site';
+---
+<div class="follow">
+  <a class="fl" href={PEATIX} target="_blank" rel="noopener">
+    <span class="svc">Peatix</span>
+    <span class="txt">グループをフォローすると、新しいイベントのお知らせが届きます。</span>
+    <span class="go" aria-hidden="true">↗</span>
+  </a>
+  <a class="fl" href={CONNPASS} target="_blank" rel="noopener">
+    <span class="svc">connpass</span>
+    <span class="txt">メンバーになると、新しいイベントのお知らせが届きます。</span>
+    <span class="go" aria-hidden="true">↗</span>
+  </a>
+</div>
+<style>
+  .follow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 1rem; }
+  @media (max-width: 640px) { .follow { grid-template-columns: 1fr; } }
+  .fl {
+    position: relative; display: flex; flex-direction: column; gap: 0.3rem;
+    padding: 1.1rem 3rem 1.1rem 1.2rem; border: 1px solid var(--ink); border-radius: var(--radius);
+    background: var(--paper); text-decoration: none; transition: background 0.2s ease;
+  }
+  .fl:hover { background: var(--lime); color: var(--lime-ink); }
+  .svc { font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; }
+  .txt { font-size: 0.88rem; line-height: 1.6; }
+  .go { position: absolute; top: 0.9rem; right: 1.1rem; font-size: 1.4rem; line-height: 1; }
+</style>

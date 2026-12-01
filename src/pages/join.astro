@@ -2,17 +2,20 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { u } from '../lib/url';
+import FollowLinks from '../components/FollowLinks.astro';
 ---
 <Base title="参加する" description="カチテクへの参加方法">
   <PageHead label="Join" title="参加する"></PageHead>
   <div class="prose">
-    <p class="lead">会員登録や参加費はありません。十勝に住んでいる人、働いている人、十勝に関心がある人なら誰でも参加できます。エンジニアでなくても、学生でも、ITに詳しくなくても大丈夫です。</p>
+    <p class="lead">会員制ではありません。十勝に住んでいる人、働いている人、十勝に関心がある人なら誰でも参加できます。エンジニアでなくても、学生でも、ITに詳しくなくても大丈夫です。</p>
+    <p>カチテクは、特定の企業や組織に属さない、有志による独立したコミュニティです。</p>
 
     <h2>一緒に運営してくれる人を探しています</h2>
     <p>カチテクはいま1人で運営しています。勉強会の企画、会場探し、当日の手伝い、このサイトの更新など、できる範囲で関わってくれる人を募集しています。十勝近郊にお住まい・お勤めの方は、<a href="https://github.com/tokachitech/website/issues/new">GitHub の Issue</a> で声をかけてください。</p>
 
     <h2>イベントに来る</h2>
-    <p><a href={u('/events/')}>イベント一覧</a>から、気になる回に申し込んでください。見学だけでも歓迎です。</p>
+    <p>イベントの申し込みは Peatix と connpass で受け付けます。普段使っている方をフォローしておくと、新しいイベントのお知らせが届きます。見学だけでも歓迎です。</p>
+    <FollowLinks />
 
     <h2>企画を出す・話す</h2>
     <p>

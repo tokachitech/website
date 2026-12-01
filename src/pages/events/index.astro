@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
+import FollowLinks from '../../components/FollowLinks.astro';
 import EventList from '../../components/EventList.astro';
 import { getEvents } from '../../lib/events';
 
@@ -14,6 +15,8 @@ const { upcoming, past } = await getEvents();
   {upcoming.length > 0 ? <EventList events={upcoming} /> : (
     <p class="muted">現在予定しているイベントはありません。</p>
   )}
+  <p>申し込みは各イベントのページから受け付けます。新しいイベントのお知らせを受け取るには、どちらかをフォローしてください。</p>
+  <FollowLinks />
 
   {past.length > 0 && (
     <>
