@@ -9,7 +9,9 @@ type Item = { base: string; name: string; spec: string; bg: string; wide?: boole
 const logos: Item[] = [
   { base: 'kachitech-logo', name: 'ロゴ（明るい背景用）', spec: '背景透過', bg: 'light' },
   { base: 'kachitech-logo-dark', name: 'ロゴ（暗い背景用）', spec: '背景透過', bg: 'dark' },
+  { base: 'kachitech-logo-white', name: 'ロゴ（白背景）', spec: '白地付き', bg: 'white' },
   { base: 'kachitech-icon', name: 'アイコン', spec: 'PNG 800×800', bg: 'light' },
+  { base: 'kachitech-mark-white', name: 'マーク（白背景・正方形）', spec: 'PNG 1000×1000', bg: 'white' },
   { base: 'kachitech-mark', name: 'マーク（スタンダード）', spec: '背景透過', bg: 'light' },
   { base: 'kachitech-mark-dark', name: 'マーク（農業・暗い背景用）', spec: '背景透過', bg: 'agri' },
   { base: 'kachitech-mark-space', name: 'マーク（宇宙）', spec: '背景透過', bg: 'space' },
@@ -18,7 +20,9 @@ const logos: Item[] = [
 const mascot: Item[] = [
   { base: 'kachitech-naumann-logo', name: 'ロゴ（明るい背景用）', spec: '背景透過', bg: 'light' },
   { base: 'kachitech-naumann-logo-dark', name: 'ロゴ（暗い背景用）', spec: '背景透過', bg: 'dark' },
+  { base: 'kachitech-naumann-logo-white', name: 'ロゴ（白背景）', spec: '白地付き', bg: 'white' },
   { base: 'kachitech-naumann-icon', name: 'アイコン', spec: 'PNG 800×800', bg: 'light' },
+  { base: 'kachitech-naumann-white', name: 'マスコット（白背景・正方形）', spec: 'PNG 1000×1000', bg: 'white' },
   { base: 'kachitech-naumann', name: 'マスコット（明るい背景用）', spec: '背景透過', bg: 'light' },
   { base: 'kachitech-naumann-dark', name: 'マスコット（暗い背景用）', spec: '背景透過', bg: 'dark' },
 ];
@@ -127,16 +131,17 @@ const fileName = (base: string, ext: string) => `${base.split('/').pop()}.${ext}
   .item { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper); display: flex; flex-direction: column; }
   .wide { grid-column: span 2; }
   @media (max-width: 560px) { .wide { grid-column: auto; } }
-  .preview { height: 14rem; flex-grow: 1; padding: 1.5rem; overflow: hidden; }
-  .preview { display: grid; place-items: center; }
-  .preview img { display: block; width: 100%; height: 100%; max-height: 14rem; object-fit: contain; }
+  .preview { height: 14rem; flex: none; padding: 1.5rem; overflow: hidden; box-sizing: border-box; }
+  .preview { display: flex; align-items: center; justify-content: center; }
+  .preview img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
   .preview.light { background: #f3f1ea; padding: 2rem; }
+  .preview.white { background: #e4e2db; padding: 1.5rem; }
   .preview.dark { background: #0f110d; }
   .preview.agri { background: #2c3a25; }
   .preview.space { background: #0b1033; }
   .preview.food { background: #f3ead8; }
   .preview.photo { background: #0f110d; padding: 1rem; }
-  figcaption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1rem; border-top: 1px solid var(--line); margin-top: auto; }
+  figcaption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1rem; border-top: 1px solid var(--line); flex-grow: 1; }
   figcaption div { min-width: 0; }
   figcaption strong { display: block; font-size: 0.92rem; line-height: 1.5; }
   .spec { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
