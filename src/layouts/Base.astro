@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { u } from '../lib/url';
 import LogoMark from '../components/LogoMark.astro';
+import { PEATIX, CONNPASS } from '../lib/site';
 
 interface Props {
   title?: string;
@@ -69,6 +70,9 @@ const nav = [
           {nav.map((n) => (
             <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
           ))}
+          <span class="nav-sep" aria-hidden="true"></span>
+          <a class="ext" href={PEATIX} target="_blank" rel="noopener">Peatix<span aria-hidden="true">↗</span></a>
+          <a class="ext" href={CONNPASS} target="_blank" rel="noopener">connpass<span aria-hidden="true">↗</span></a>
         </nav>
       </div>
     </header>
@@ -125,6 +129,11 @@ const nav = [
   }
   .bar nav a:hover { background: var(--paper-2); }
   .bar nav a[aria-current='page'] { background: var(--ink); color: var(--paper); }
+  .bar nav { align-items: center; }
+  .nav-sep { width: 1px; height: 1.2rem; background: var(--line); margin: 0 0.4rem; flex-shrink: 0; }
+  .bar nav a.ext { border: 1px solid var(--line); }
+  .bar nav a.ext span { font-family: var(--mono); font-size: 0.8em; margin-left: 0.25rem; opacity: 0.6; }
+  .bar nav a.ext:hover { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); }
   @media (max-width: 760px) {
     .bar { flex-wrap: wrap; gap: 0.2rem; padding-top: 10px; }
     .brand-sub { display: none; }

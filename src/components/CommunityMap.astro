@@ -41,6 +41,12 @@ const eventsGeoJSON = JSON.stringify({ type: 'FeatureCollection', features: even
 
   const GSI = 'https://cyberjapandata.gsi.go.jp/xyz';
   const ATTR = '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>';
+  // ズームレベル8以下・13以下で使われる他機関データの出典（地理院タイル一覧の備考による）
+  const EXTRA: Record<string, string> = {
+    pale: 'Shoreline data is derived from: United States. National Imagery and Mapping Agency. "Vector Map Level 0 (VMAP0)." Bethesda, MD: Denver, CO: The Agency; USGS Information Services, 1997.',
+    std: '',
+    photo: 'データソース：Landsat8画像（GSI,TSIC,GEO Grid/AIST）, Landsat8画像（courtesy of the U.S. Geological Survey）, 海底地形（GEBCO）',
+  };
   const basemaps: Record<string, { url: string; maxzoom: number }> = {
     pale: { url: `${GSI}/pale/{z}/{x}/{y}.png`, maxzoom: 18 },
     std: { url: `${GSI}/std/{z}/{x}/{y}.png`, maxzoom: 18 },
@@ -62,9 +68,15 @@ const eventsGeoJSON = JSON.stringify({ type: 'FeatureCollection', features: even
       style: {
         version: 8,
         sources: {
-          base: { type: 'raster', tiles: [basemaps.pale.url], tileSize: 256, maxzoom: 18, attribution: ATTR },
+          ...Object.fromEntries(Object.entries(basemaps).map(([k, b]) => [
+            `base-${k}`,
+            { type: 'raster', tiles: [b.url], tileSize: 256, maxzoom: b.maxzoom, attribution: [ATTR, EXTRA[k]].filter(Boolean).join(' / ') },
+          ])),
         },
-        layers: [{ id: 'base', type: 'raster', source: 'base' }],
+        layers: Object.keys(basemaps).map((k) => ({
+          id: `base-${k}`, type: 'raster', source: `base-${k}`,
+          layout: { visibility: k === 'pale' ? 'visible' : 'none' },
+        })) as any,
       },
     });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
@@ -108,8 +120,7 @@ const eventsGeoJSON = JSON.stringify({ type: 'FeatureCollection', features: even
 
     el.parentElement?.querySelectorAll<HTMLInputElement>('input[name="basemap"]').forEach((r) =>
       r.addEventListener('change', () => {
-        const src = map.getSource('base') as maplibregl.RasterTileSource;
-        src.setTiles([basemaps[r.value].url]);
+        for (const k of Object.keys(basemaps)) map.setLayoutProperty(`base-${k}`, 'visibility', k === r.value ? 'visible' : 'none');
       }),
     );
   }
