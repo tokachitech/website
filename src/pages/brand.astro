@@ -26,7 +26,9 @@ const sizes = [
   { key: 'ogp', name: 'OGP', spec: '1200×630　connpass・リンク共有' },
   { key: 'banner-3x1', name: 'バナー 3:1', spec: '1920×640　ヘッダー', wide: true },
 ];
-const plain = sizes.filter((z) => z.key !== 'square').map((z) => ({ ...z, key: `${z.key}-plain`, name: `${z.name}（文字なし）` }));
+const wide = sizes.filter((z) => z.key !== 'square');
+const nologo = wide.map((z) => ({ ...z, key: `${z.key}-nologo`, name: `${z.name}（ロゴなし）` }));
+const plain = wide.map((z) => ({ ...z, key: `${z.key}-plain`, name: `${z.name}（文字なし）` }));
 const fname = (f: string) => f.split('/').pop()!.replace(/^favicon\.svg$/, 'kachitech-icon.svg');
 ---
 <Base title="ロゴ・素材" description="カチテクのロゴ、アイコン、カバー画像のダウンロード">
@@ -52,7 +54,7 @@ const fname = (f: string) => f.split('/').pop()!.replace(/^favicon\.svg$/, 'kach
     <section>
       <h2>カバー画像：{t.label}<span class="note">{t.note}</span></h2>
       <div class="kit">
-        {[...sizes, ...plain].map((z) => {
+        {[...sizes, ...nologo, ...plain].map((z) => {
           const f = b(`covers/kachitech-${t.key}-${z.key}.png`);
           return (
             <figure class:list={['item', z.wide && 'wide']}>
@@ -74,7 +76,7 @@ const fname = (f: string) => f.split('/').pop()!.replace(/^favicon\.svg$/, 'kach
       <li>縦横比を変えたり、色や区画の並びを変えたりしないでください。右上のライムの1区画はすべてのマークで共通です。</li>
       <li>ロゴの周りには、マークの区画1つ分以上の余白を空けてください。</li>
       <li>カバー画像の文字は中央に寄せてあります。媒体の表示に合わせて端が切り取られても問題ありません。</li>
-      <li>「文字なし」は背景だけの画像です。イベント名などを自由に重ねて使えます。その場合は、どこかにロゴも入れてください。</li>
+      <li>「ロゴなし」は、Peatix などでグループのロゴが別に表示される場所向けです。「文字なし」は背景だけの画像で、イベント名などを自由に重ねて使えます。</li>
       <li>カバー画像の背景はすべてオリジナルのイラストです。写真や地図データは使っていないので、出典表示は不要です。</li>
     </ul>
     <h2>色</h2>
