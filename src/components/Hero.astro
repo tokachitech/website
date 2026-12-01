@@ -14,9 +14,9 @@ const { next } = Astro.props;
       <span class="chip">Tokachi Tech Community</span>
       <span class="coord" data-coord>42.80°N 143.10°E</span>
     </div>
-    <h1 id="hero-title">十勝の<br /><span class="hl">IT勉強会</span></h1>
+    <h1 id="hero-title">十勝の<br /><span class="hl"><span class="lat">IT</span>コミュニティ</span></h1>
     <p class="hero-lead">
-      農業、食、宇宙、ものづくり、行政、学校。仕事や立場はちがっても「テック」を共通の話題に集まる勉強会です。エンジニアでなくても、パソコンが得意でなくても参加できます。
+      農業、食、宇宙、ものづくり、行政、学校。仕事や立場はちがっても「テック」を共通の話題に集まるコミュニティです。勉強会や交流会を開いています。エンジニアでなくても、パソコンが得意でなくても参加できます。
     </p>
     <p class="hero-actions">
       <a class="btn" href={u('/join/')}>参加する</a>
@@ -121,10 +121,11 @@ const { next } = Astro.props;
   }
   .coord { font-family: var(--mono); font-size: 0.75rem; opacity: 0.75; font-variant-numeric: tabular-nums; }
   h1 {
-    font-size: clamp(3.2rem, 12vw, 9.5rem); line-height: 0.98; letter-spacing: -0.05em;
+    font-size: clamp(2.5rem, 10vw, 8.2rem); line-height: 1; letter-spacing: -0.05em;
     margin: 0 0 1.6rem; font-weight: 900;
   }
-  .hl { color: var(--lime); }
+  .hl { color: var(--lime); letter-spacing: -0.16em; }
+  .hl .lat { letter-spacing: -0.02em; margin-right: 0.04em; }
   .hero-lead { max-width: 34rem; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.95; opacity: 0.92; }
   .hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 2rem; }
   .hero-inner { position: relative; }

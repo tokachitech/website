@@ -8,8 +8,8 @@ interface Props {
   title?: string;
   description?: string;
 }
-const { title, description = '十勝のIT勉強会「カチテク」。農業・食・宇宙など、仕事や立場のちがう人が「テック」を共通の話題に集まります。' } = Astro.props;
-const fullTitle = title ? `${title} | カチテク` : 'カチテク | 十勝のIT勉強会';
+const { title, description = '十勝のITコミュニティ「カチテク」。農業・食・宇宙など、仕事や立場のちがう人が「テック」を共通の話題に集まります。' } = Astro.props;
+const fullTitle = title ? `${title} | カチテク` : 'カチテク | 十勝のITコミュニティ';
 const path = Astro.url.pathname;
 
 // GitHub Pages ではレスポンスヘッダを設定できないため meta で CSP を指定する。
@@ -86,7 +86,7 @@ const nav = [
       <div class="wrap">
         <div class="foot-grid">
           <div>
-            <p class="foot-title">十勝のIT勉強会</p>
+            <p class="foot-title">十勝のITコミュニティ</p>
             <p class="foot-text">分野をこえて「テック」を共通の話題に集まる、十勝のコミュニティです。</p>
           </div>
           <nav aria-label="フッター">
