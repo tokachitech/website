@@ -44,7 +44,7 @@ const { next } = Astro.props;
         </>
       )}
     </aside>
-    <p class="hero-cap">背景：十勝平野の畑　<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>（全国最新写真（シームレス））を加工して作成</p>
+    <p class="hero-cap">背景：十勝平野の畑　出典：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>（全国最新写真（シームレス））を加工して作成</p>
   </div>
 </section>
 
@@ -58,7 +58,7 @@ const { next } = Astro.props;
     const map = new maplibregl.Map({
       container: el,
       center: [143.1, 42.8],
-      zoom: 13.6,
+      zoom: 14, // 14未満だと他機関の衛星画像（Landsat）に切り替わるため14以上を保つ
       bearing: -12,
       interactive: false,
       attributionControl: false,
