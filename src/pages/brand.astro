@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { u } from '../lib/url';
+
+const b = (f: string) => u(`/brand/${f}`);
+const items = [
+  { file: u('/og.png'), name: 'キャッチ画像（横長）', spec: 'PNG・1200×630', bg: 'photo', wide: true },
+  { file: b('kachitech-square.png'), name: 'キャッチ画像（正方形）', spec: 'PNG・1080×1080', bg: 'photo' },
+  { file: b('kachitech-logo.png'), name: 'ロゴ（明るい背景用）', spec: 'PNG・背景透過', bg: 'light' },
+  { file: b('kachitech-logo-dark.png'), name: 'ロゴ（暗い背景用）', spec: 'PNG・背景透過', bg: 'dark' },
+  { file: b('kachitech-mark.svg'), name: 'マーク（明るい背景用）', spec: 'SVG', bg: 'light' },
+  { file: b('kachitech-mark-dark.svg'), name: 'マーク（暗い背景用）', spec: 'SVG', bg: 'dark' },
+  { file: b('kachitech-icon-800.png'), name: 'アイコン', spec: 'PNG・800×800', bg: 'light' },
+  { file: u('/favicon.svg'), name: 'アイコン', spec: 'SVG（ファビコン）', bg: 'light' },
+];
+const fname = (f: string) => f.split('/').pop()!.replace(/^og\.png$/, 'kachitech-ogp.png').replace(/^favicon\.svg$/, 'kachitech-icon.svg');
+---
+<Base title="ロゴ・素材" description="カチテクのロゴ、アイコン、キャッチ画像のダウンロード">
+  <PageHead label="Brand Kit" title="ロゴ・素材">
+    <p class="lead">カチテクの告知や紹介に自由に使ってください。</p>
+    <p><a class="btn" href={b('kachitech-brand-kit.zip')} download>すべてまとめてダウンロード（ZIP）</a></p>
+  </PageHead>
+
+  <div class="kit">
+    {items.map((it) => (
+      <figure class:list={['item', it.wide && 'wide']}>
+        <div class:list={['preview', it.bg]}><img src={it.file} alt={it.name} loading="lazy" /></div>
+        <figcaption>
+          <div><strong>{it.name}</strong><span class="spec">{it.spec}</span></div>
+          <a class="dl" href={it.file} download={fname(it.file)}>ダウンロード</a>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <div class="prose">
+    <h2>使うときのお願い</h2>
+    <ul>
+      <li>縦横比を変えたり、色や区画の並びを変えたりしないでください。</li>
+      <li>ロゴの周りには、マークの区画1つ分以上の余白を空けてください。</li>
+      <li>明るい背景には明るい背景用、暗い背景や写真の上には暗い背景用を使ってください。</li>
+      <li>キャッチ画像の背景は国土地理院の地理院タイル（全国最新写真）です。画像内の出典表示は消さないでください。</li>
+    </ul>
+    <h2>色</h2>
+    <div class="colors">
+      <div><i style="background:#c8f03c"></i><code>#C8F03C</code> ライム</div>
+      <div><i style="background:#0f110d"></i><code>#0F110D</code> インク</div>
+      <div><i style="background:#f3f1ea"></i><code>#F3F1EA</code> ペーパー</div>
+    </div>
+  </div>
+</Base>
+<style>
+  .kit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 900px) { .kit { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .kit { grid-template-columns: 1fr; } }
+  .item { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper); display: flex; flex-direction: column; }
+  .wide { grid-column: span 2; }
+  @media (max-width: 560px) { .wide { grid-column: auto; } }
+  .preview { height: 14rem; padding: 1.5rem; overflow: hidden; }
+  .preview img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .preview.light { background: #f3f1ea; padding: 2rem; }
+  .preview.dark { background: #0f110d; }
+  .preview.photo { background: #0f110d; padding: 1rem; }
+  figcaption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1rem; border-top: 1px solid var(--line); margin-top: auto; }
+  figcaption div { min-width: 0; }
+  figcaption strong { display: block; font-size: 0.92rem; line-height: 1.5; }
+  .spec { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+  .dl { flex-shrink: 0; font-weight: 700; font-size: 0.82rem; white-space: nowrap; padding: 0.35rem 0.9rem; border: 1px solid var(--ink); border-radius: 999px; text-decoration: none; }
+  .dl::before { content: '↓ '; font-family: var(--mono); }
+  .dl:hover { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); }
+  .colors { display: flex; flex-wrap: wrap; gap: 1rem 2rem; }
+  .colors i { display: inline-block; width: 1.2rem; height: 1.2rem; border-radius: 4px; border: 1px solid var(--line); vertical-align: -0.2em; margin-right: 0.5rem; }
+</style>
