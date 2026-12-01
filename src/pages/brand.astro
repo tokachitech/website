@@ -3,25 +3,24 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { u } from '../lib/url';
 
+// 各素材は PNG と SVG の両方を用意している（base はファイル名から拡張子を除いたもの）
 const b = (f: string) => u(`/brand/${f}`);
-type Item = { file: string; name: string; spec: string; bg: string; wide?: boolean };
+type Item = { base: string; name: string; spec: string; bg: string; wide?: boolean };
 const logos: Item[] = [
-  { file: b('kachitech-logo.png'), name: 'ロゴ（明るい背景用）', spec: 'PNG・背景透過', bg: 'light' },
-  { file: b('kachitech-logo-dark.png'), name: 'ロゴ（暗い背景用）', spec: 'PNG・背景透過', bg: 'dark' },
-  { file: b('kachitech-icon-800.png'), name: 'アイコン', spec: 'PNG・800×800', bg: 'light' },
-  { file: b('kachitech-mark.svg'), name: 'マーク（スタンダード）', spec: 'SVG', bg: 'light' },
-  { file: b('kachitech-mark-dark.svg'), name: 'マーク（農業・暗い背景用）', spec: 'SVG', bg: 'agri' },
-  { file: b('kachitech-mark-space.svg'), name: 'マーク（宇宙）', spec: 'SVG', bg: 'space' },
-  { file: b('kachitech-mark-food.svg'), name: 'マーク（食）', spec: 'SVG', bg: 'food' },
-  { file: u('/favicon.svg'), name: 'アイコン', spec: 'SVG', bg: 'light' },
+  { base: 'kachitech-logo', name: 'ロゴ（明るい背景用）', spec: '背景透過', bg: 'light' },
+  { base: 'kachitech-logo-dark', name: 'ロゴ（暗い背景用）', spec: '背景透過', bg: 'dark' },
+  { base: 'kachitech-icon', name: 'アイコン', spec: 'PNG 800×800', bg: 'light' },
+  { base: 'kachitech-mark', name: 'マーク（スタンダード）', spec: '背景透過', bg: 'light' },
+  { base: 'kachitech-mark-dark', name: 'マーク（農業・暗い背景用）', spec: '背景透過', bg: 'agri' },
+  { base: 'kachitech-mark-space', name: 'マーク（宇宙）', spec: '背景透過', bg: 'space' },
+  { base: 'kachitech-mark-food', name: 'マーク（食）', spec: '背景透過', bg: 'food' },
 ];
 const mascot: Item[] = [
-  { file: b('kachitech-naumann-logo.png'), name: 'ロゴ（明るい背景用）', spec: 'PNG・背景透過', bg: 'light' },
-  { file: b('kachitech-naumann-logo-dark.png'), name: 'ロゴ（暗い背景用）', spec: 'PNG・背景透過', bg: 'dark' },
-  { file: b('kachitech-naumann-icon-800.png'), name: 'アイコン', spec: 'PNG・800×800', bg: 'light' },
-  { file: b('kachitech-naumann.svg'), name: 'マスコット（明るい背景用）', spec: 'SVG', bg: 'light' },
-  { file: b('kachitech-naumann-dark.svg'), name: 'マスコット（暗い背景用）', spec: 'SVG', bg: 'dark' },
-  { file: b('kachitech-naumann-icon.svg'), name: 'アイコン', spec: 'SVG', bg: 'light' },
+  { base: 'kachitech-naumann-logo', name: 'ロゴ（明るい背景用）', spec: '背景透過', bg: 'light' },
+  { base: 'kachitech-naumann-logo-dark', name: 'ロゴ（暗い背景用）', spec: '背景透過', bg: 'dark' },
+  { base: 'kachitech-naumann-icon', name: 'アイコン', spec: 'PNG 800×800', bg: 'light' },
+  { base: 'kachitech-naumann', name: 'マスコット（明るい背景用）', spec: '背景透過', bg: 'light' },
+  { base: 'kachitech-naumann-dark', name: 'マスコット（暗い背景用）', spec: '背景透過', bg: 'dark' },
 ];
 const themes = [
   { key: 'field', label: '農業', note: '十勝の畑のパッチワーク' },
@@ -37,22 +36,27 @@ const sizes = [
 const wide = sizes.filter((z) => z.key !== 'square');
 const nologo = wide.map((z) => ({ ...z, key: `${z.key}-nologo`, name: `${z.name}（ロゴなし）` }));
 const plain = wide.map((z) => ({ ...z, key: `${z.key}-plain`, name: `${z.name}（文字なし）` }));
-const fname = (f: string) => f.split('/').pop()!.replace(/^favicon\.svg$/, 'kachitech-icon.svg');
+const coverItems = (t: string): Item[] =>
+  [...sizes, ...nologo, ...plain].map((z) => ({ base: `covers/kachitech-${t}-${z.key}`, name: z.name, spec: z.spec, bg: 'photo', wide: z.wide }));
+const fileName = (base: string, ext: string) => `${base.split('/').pop()}.${ext}`;
 ---
 <Base title="ロゴ・素材" description="カチテクのロゴ、アイコン、カバー画像のダウンロード">
   <PageHead label="Brand Kit" title="ロゴ・素材">
-    <p class="lead">カチテクの告知や紹介に自由に使ってください。カバー画像は農業・宇宙・食の3テーマがあります。</p>
+    <p class="lead">カチテクの告知や紹介に自由に使ってください。すべての素材を PNG と SVG の両方で用意しています。カバー画像は農業・宇宙・食の3テーマがあります。</p>
     <p><a class="btn" href={b('kachitech-brand-kit.zip')} download>すべてまとめてダウンロード（ZIP）</a></p>
   </PageHead>
 
   <h2>ロゴ・マーク</h2>
   <div class="kit">
     {logos.map((it) => (
-      <figure class="item">
-        <div class:list={['preview', it.bg]}><img src={it.file} alt={it.name} loading="lazy" /></div>
+      <figure class:list={['item', it.wide && 'wide']}>
+        <div class:list={['preview', it.bg]}><img src={b(`${it.base}.png`)} alt={it.name} loading="lazy" /></div>
         <figcaption>
           <div><strong>{it.name}</strong><span class="spec">{it.spec}</span></div>
-          <a class="dl" href={it.file} download={fname(it.file)}>ダウンロード</a>
+          <span class="dls">
+            <a class="dl" href={b(`${it.base}.png`)} download={fileName(it.base, 'png')}>PNG</a>
+            <a class="dl" href={b(`${it.base}.svg`)} download={fileName(it.base, 'svg')}>SVG</a>
+          </span>
         </figcaption>
       </figure>
     ))}
@@ -62,11 +66,14 @@ const fname = (f: string) => f.split('/').pop()!.replace(/^favicon\.svg$/, 'kach
   <p class="muted">胴体はロゴと同じ3×3の区画です。ステッカーや SNS のアイコンなど、親しみやすさを出したい場面で使ってください。メインのロゴの代わりではなく、添えて使うサブロゴです。</p>
   <div class="kit">
     {mascot.map((it) => (
-      <figure class="item">
-        <div class:list={['preview', it.bg]}><img src={it.file} alt={it.name} loading="lazy" /></div>
+      <figure class:list={['item', it.wide && 'wide']}>
+        <div class:list={['preview', it.bg]}><img src={b(`${it.base}.png`)} alt={it.name} loading="lazy" /></div>
         <figcaption>
           <div><strong>{it.name}</strong><span class="spec">{it.spec}</span></div>
-          <a class="dl" href={it.file} download={fname(it.file)}>ダウンロード</a>
+          <span class="dls">
+            <a class="dl" href={b(`${it.base}.png`)} download={fileName(it.base, 'png')}>PNG</a>
+            <a class="dl" href={b(`${it.base}.svg`)} download={fileName(it.base, 'svg')}>SVG</a>
+          </span>
         </figcaption>
       </figure>
     ))}
@@ -76,18 +83,18 @@ const fname = (f: string) => f.split('/').pop()!.replace(/^favicon\.svg$/, 'kach
     <section>
       <h2>カバー画像：{t.label}<span class="note">{t.note}</span></h2>
       <div class="kit">
-        {[...sizes, ...nologo, ...plain].map((z) => {
-          const f = b(`covers/kachitech-${t.key}-${z.key}.png`);
-          return (
-            <figure class:list={['item', z.wide && 'wide']}>
-              <div class="preview photo"><img src={f} alt={`${t.label} ${z.name}`} loading="lazy" /></div>
-              <figcaption>
-                <div><strong>{z.name}</strong><span class="spec">{z.spec}</span></div>
-                <a class="dl" href={f} download={fname(f)}>ダウンロード</a>
-              </figcaption>
-            </figure>
-          );
-        })}
+        {coverItems(t.key).map((it) => (
+          <figure class:list={['item', it.wide && 'wide']}>
+        <div class:list={['preview', it.bg]}><img src={b(`${it.base}.png`)} alt={it.name} loading="lazy" /></div>
+        <figcaption>
+          <div><strong>{it.name}</strong><span class="spec">{it.spec}</span></div>
+          <span class="dls">
+            <a class="dl" href={b(`${it.base}.png`)} download={fileName(it.base, 'png')}>PNG</a>
+            <a class="dl" href={b(`${it.base}.svg`)} download={fileName(it.base, 'svg')}>SVG</a>
+          </span>
+        </figcaption>
+      </figure>
+        ))}
       </div>
     </section>
   ))}
@@ -100,6 +107,7 @@ const fname = (f: string) => f.split('/').pop()!.replace(/^favicon\.svg$/, 'kach
       <li>カバー画像の文字は中央に寄せてあります。媒体の表示に合わせて端が切り取られても問題ありません。</li>
       <li>「ロゴなし」は、Peatix などでグループのロゴが別に表示される場所向けです。「文字なし」は背景だけの画像で、イベント名などを自由に重ねて使えます。</li>
       <li>カバー画像の背景はすべてオリジナルのイラストです。写真や地図データは使っていないので、出典表示は不要です。</li>
+      <li>SVG の文字は図形に変換してあるので、フォントがなくても同じ見た目で表示・印刷できます。</li>
     </ul>
     <h2>色</h2>
     <div class="colors">
@@ -119,8 +127,9 @@ const fname = (f: string) => f.split('/').pop()!.replace(/^favicon\.svg$/, 'kach
   .item { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper); display: flex; flex-direction: column; }
   .wide { grid-column: span 2; }
   @media (max-width: 560px) { .wide { grid-column: auto; } }
-  .preview { height: 14rem; padding: 1.5rem; overflow: hidden; }
-  .preview img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .preview { height: 14rem; flex-grow: 1; padding: 1.5rem; overflow: hidden; }
+  .preview { display: grid; place-items: center; }
+  .preview img { display: block; width: 100%; height: 100%; max-height: 14rem; object-fit: contain; }
   .preview.light { background: #f3f1ea; padding: 2rem; }
   .preview.dark { background: #0f110d; }
   .preview.agri { background: #2c3a25; }
@@ -131,6 +140,7 @@ const fname = (f: string) => f.split('/').pop()!.replace(/^favicon\.svg$/, 'kach
   figcaption div { min-width: 0; }
   figcaption strong { display: block; font-size: 0.92rem; line-height: 1.5; }
   .spec { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+  .dls { display: flex; gap: 0.4rem; flex-shrink: 0; }
   .dl { flex-shrink: 0; font-weight: 700; font-size: 0.82rem; white-space: nowrap; padding: 0.35rem 0.9rem; border: 1px solid var(--ink); border-radius: 999px; text-decoration: none; }
   .dl::before { content: '↓ '; font-family: var(--mono); }
   .dl:hover { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); }

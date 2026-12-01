@@ -4,7 +4,7 @@ import pathlib, zipfile
 root = pathlib.Path(__file__).resolve().parent.parent
 brand = root / 'public' / 'brand'
 out = brand / 'kachitech-brand-kit.zip'
-files = sorted(p for p in brand.rglob('*') if p.suffix in {'.svg', '.png'}) + [root / 'public' / 'favicon.svg']
+files = sorted(p for p in brand.rglob('*') if p.suffix in {'.svg', '.png'})
 rename = {'og.png': 'kachitech-ogp.png', 'favicon.svg': 'kachitech-icon.svg'}
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
     for p in files:
