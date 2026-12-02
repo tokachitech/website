@@ -12,7 +12,7 @@ const { next } = Astro.props;
   <div class="wrap hero-inner">
     <div class="hero-top">
       <span class="chip">Tokachi Tech Community</span>
-      <span class="coord" data-coord>42.80°N 143.10°E</span>
+      <span class="coord">42.80°N 143.10°E</span>
     </div>
     <h1 id="hero-title">十勝の<br /><span class="hl"><span class="lat">IT</span>コミュニティ</span></h1>
     <p class="hero-lead">
@@ -36,7 +36,7 @@ const { next } = Astro.props;
       ) : (
         <>
           <p class="next-title">第1回 日程調整中</p>
-          <p class="next-venue">2026年度中に帯広で開催予定。決まりしだい Peatix・connpass でお知らせします。</p>
+          <p class="next-venue">2026年度中に十勝管内で開催予定。決まりしだい Peatix・connpass でお知らせします。</p>
           <p class="next-actions">
             <a class="more" href={PEATIX} target="_blank" rel="noopener">Peatix ↗</a>
             <a class="more" href={CONNPASS} target="_blank" rel="noopener">connpass ↗</a>
@@ -53,7 +53,6 @@ const { next } = Astro.props;
   import 'maplibre-gl/dist/maplibre-gl.css';
 
   const el = document.querySelector<HTMLElement>('[data-hero-map]');
-  const coord = document.querySelector<HTMLElement>('[data-coord]');
   if (el) {
     const map = new maplibregl.Map({
       container: el,
@@ -73,28 +72,8 @@ const { next } = Astro.props;
         layers: [{ id: 'photo', type: 'raster', source: 'photo', paint: { 'raster-saturation': -0.15, 'raster-contrast': 0.08 } }],
       },
     });
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const show = () => {
-      const c = map.getCenter();
-      if (coord) coord.textContent = `${c.lat.toFixed(2)}°N ${c.lng.toFixed(2)}°E`;
-    };
-    map.on('load', () => {
-      el.classList.add('ready');
-      show();
-      if (still) return;
-      // 畑の上をゆっくり流れる
-      let last = performance.now();
-      let visible = true;
-      new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(el);
-      const tick = (t: number) => {
-        const dt = Math.min(t - last, 64);
-        last = t;
-        if (visible && !document.hidden) map.panBy([dt * 0.012, dt * -0.004], { duration: 0 });
-        requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-      setInterval(show, 1000);
-    });
+    // 地図は一度だけ描画し、動きは CSS の transform で付ける（毎フレームの再描画をしない）
+    map.on('load', () => el.classList.add('ready'));
   }
 </script>
 
@@ -104,7 +83,11 @@ const { next } = Astro.props;
     min-height: min(92svh, 820px); display: flex; align-items: flex-end;
     background: #1d2418; color: #f3f1ea;
   }
-  .hero-map { position: absolute; inset: 0; z-index: -2; opacity: 0; transition: opacity 1.2s ease; }
+  .hero-map { position: absolute; inset: -6% -8%; z-index: -2; opacity: 0; transition: opacity 1.2s ease; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-map { animation: drift 60s ease-in-out infinite alternate; will-change: transform; }
+    @keyframes drift { from { transform: translate3d(-3%, 2%, 0); } to { transform: translate3d(3%, -2%, 0); } }
+  }
   .hero-map:global(.ready) { opacity: 1; }
   .hero-shade {
     position: absolute; inset: 0; z-index: -1;

@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import Marquee from '../components/Marquee.astro';
 import EventList from '../components/EventList.astro';
 import CommunityMap from '../components/CommunityMap.astro';
 import FollowLinks from '../components/FollowLinks.astro';
@@ -13,7 +12,6 @@ const { upcoming } = await getEvents();
 <Base>
   <Fragment slot="full">
     <Hero next={upcoming[0]} />
-    <Marquee />
   </Fragment>
 
   <section class="news reveal" aria-labelledby="news-title">
@@ -24,7 +22,7 @@ const { upcoming } = await getEvents();
         <p>2019年まで帯広で開いていた勉強会を、カチテクとして再開します。日程が決まったらイベントページでお知らせします。</p>
         <dl class="facts">
           <div><dt>第1回</dt><dd>2026年度中</dd></div>
-          <div><dt>場所</dt><dd>帯広市内</dd></div>
+          <div><dt>場所</dt><dd>十勝管内</dd></div>
           <div><dt>対象</dt><dd>どなたでも</dd></div>
         </dl>
       </div>
