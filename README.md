@@ -27,6 +27,21 @@ npm run build    # dist/ に出力
 - GitHub Actions で6時間ごとに再ビルドするため、connpass への登録から最大6時間で反映（すぐ反映したいときは Actions の「Deploy to GitHub Pages」を手動実行）
 - Peatix は公式の取得手段がないため取り込み対象外。Peatix で受け付ける場合も、connpass にイベントページを作成し、申込先として Peatix を案内する
 
+## ロゴ・カバー画像などの素材
+
+`public/brand/` の素材（ロゴ、マーク、マスコット、カバー画像）と `public/og.png`・`public/favicon.svg` は、次のコマンドでまとめて作り直せます。
+
+```bash
+npm run brand            # すべて
+npm run brand -- covers  # カバー画像だけ（marks / lockups / covers を指定可）
+```
+
+- マーク・マスコットの形と色：`scripts/brand/marks.mjs`
+- カバー画像の文言・背景イラスト：`scripts/brand/templates/cover.html`
+- サイズ・テーマの一覧、ロゴの組み合わせ：`scripts/brand/build.mjs`
+- 必要なもの：Playwright（Chromium）、`pdftocairo`（poppler-utils。SVG の文字をアウトライン化するため）、Pillow（任意。PNG の圧縮）
+  - Playwright が入っていない環境では `npm i -D playwright && npx playwright install chromium`
+
 ## ライセンス
 
 - ソースコード: MIT License
