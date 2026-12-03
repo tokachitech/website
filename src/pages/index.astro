@@ -8,6 +8,20 @@ import { getEvents } from '../lib/events';
 import { u } from '../lib/url';
 
 const { upcoming } = await getEvents();
+
+// お知らせ（新しいものを上に。日程が決まったイベントは connpass に登録すれば自動で載るので、ここには予告だけを書く）
+const news: { title: string; body: string; facts: [string, string][] }[] = [
+  {
+    title: '帯広の勉強会を<br />再開します。',
+    body: '2019年まで帯広で開いていた勉強会を、カチテクとして再開します。日程が決まったらイベントページでお知らせします。',
+    facts: [['第1回', '2026年度中'], ['場所', '十勝管内'], ['対象', 'どなたでも']],
+  },
+  {
+    title: '地図の話をする会を<br />計画しています。',
+    body: '畑や森林、防災、ドローン。十勝で地図や位置情報を使っている人、興味がある人が集まって話す会を予定しています。地図に詳しくなくても大丈夫です。',
+    facts: [['時期', '2027年5月以降（日程調整中）'], ['場所', '十勝管内'], ['対象', '地図・位置情報に関心のある方']],
+  },
+];
 ---
 <Base>
   <Fragment slot="full">
@@ -16,16 +30,19 @@ const { upcoming } = await getEvents();
 
   <section class="news reveal" aria-labelledby="news-title">
     <div class="label">01 / News</div>
-    <div class="news-body">
-      <h2 id="news-title">帯広の勉強会を<br />再開します。</h2>
-      <div>
-        <p>2019年まで帯広で開いていた勉強会を、カチテクとして再開します。日程が決まったらイベントページでお知らせします。</p>
-        <dl class="facts">
-          <div><dt>第1回</dt><dd>2026年度中</dd></div>
-          <div><dt>場所</dt><dd>十勝管内</dd></div>
-          <div><dt>対象</dt><dd>どなたでも</dd></div>
-        </dl>
-      </div>
+    <div class="news-list">
+      <h2 id="news-title" class="sr-only">お知らせ</h2>
+      {news.map((n) => (
+        <article class="news-item">
+          <h3 set:html={n.title} />
+          <div>
+            <p>{n.body}</p>
+            <dl class="facts">
+              {n.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+          </div>
+        </article>
+      ))}
     </div>
   </section>
 
@@ -75,13 +92,16 @@ const { upcoming } = await getEvents();
 
   .news .label { align-self: start; margin-top: 0.6rem; }
   .news { display: grid; grid-template-columns: 12rem 1fr; gap: 1.5rem; padding-top: 2rem; border-top: 1px solid var(--ink); }
-  .news-body { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem 3rem; align-items: start; }
-  .news h2 { margin: 0; font-size: clamp(2rem, 4.6vw, 3.6rem); font-weight: 900; letter-spacing: -0.035em; }
+  .news-item { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem 3rem; align-items: start; }
+  .news-item + .news-item { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
+  .news-item h3 { margin: 0; font-size: clamp(1.7rem, 3.6vw, 2.8rem); font-weight: 900; letter-spacing: -0.035em; line-height: 1.2; }
+  .news-item p { margin-top: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .facts { margin: 1.5rem 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
   .facts div { display: grid; grid-template-columns: 6rem 1fr; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
   .facts dt { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); padding-top: 0.2rem; }
   .facts dd { margin: 0; font-weight: 700; }
-  @media (max-width: 860px) { .news, .news-body { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .news, .news-item { grid-template-columns: 1fr; } }
 
 
   .empty { border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 2.5rem); background: repeating-linear-gradient(-45deg, transparent 0 14px, var(--paper-2) 14px 15px); }
