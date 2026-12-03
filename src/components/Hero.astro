@@ -2,6 +2,7 @@
 import type { Ev } from '../lib/events';
 import { u, formatDateTime } from '../lib/url';
 import { PEATIX, CONNPASS } from '../lib/site';
+import { news } from '../lib/news';
 
 interface Props { next?: Ev; }
 const { next } = Astro.props;
@@ -44,6 +45,14 @@ const { next } = Astro.props;
         </>
       )}
     </aside>
+    <div class="hero-news" aria-label="お知らせ">
+      <span class="hn-label">News</span>
+      <ul>
+        {news.map((n) => (
+          <li><a href={u('/#news')}><span class="hn-title">{n.title.replace(/\n/g, '')}</span><span class="hn-when">{n.when}</span></a></li>
+        ))}
+      </ul>
+    </div>
     <p class="hero-cap">背景：十勝平野の畑　出典：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>（全国最新写真（シームレス））を加工して作成</p>
   </div>
 </section>
@@ -80,7 +89,7 @@ const { next } = Astro.props;
 <style>
   .hero {
     position: relative; isolation: isolate; overflow: hidden;
-    min-height: min(92svh, 820px); display: flex; align-items: flex-end;
+    display: flex; align-items: flex-end;
     background: #1d2418; color: #f3f1ea;
   }
   .hero-map { position: absolute; inset: -6% -8%; z-index: -2; opacity: 0; transition: opacity 1.2s ease; }
@@ -95,8 +104,8 @@ const { next } = Astro.props;
       linear-gradient(180deg, rgba(10, 12, 8, 0.45) 0%, rgba(10, 12, 8, 0) 30%),
       linear-gradient(75deg, rgba(10, 12, 8, 0.88) 0%, rgba(10, 12, 8, 0.55) 45%, rgba(10, 12, 8, 0.05) 80%);
   }
-  .hero-inner { width: 100%; padding-top: 3rem; padding-bottom: clamp(2rem, 5vw, 3.5rem); }
-  .hero-top { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: clamp(2rem, 8vh, 5rem); }
+  .hero-inner { width: 100%; padding-top: clamp(1.5rem, 4vh, 2.5rem); padding-bottom: clamp(1.25rem, 3vh, 2rem); }
+  .hero-top { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: clamp(1.5rem, 5vh, 3rem); }
   .chip {
     font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
     padding: 0.3rem 0.8rem; border: 1px solid rgba(243, 241, 234, 0.4); border-radius: 999px;
@@ -104,13 +113,13 @@ const { next } = Astro.props;
   }
   .coord { font-family: var(--mono); font-size: 0.75rem; opacity: 0.75; font-variant-numeric: tabular-nums; }
   h1 {
-    font-size: clamp(2.5rem, 10vw, 8.2rem); line-height: 1; letter-spacing: -0.05em;
-    margin: 0 0 1.6rem; font-weight: 900;
+    font-size: clamp(2.4rem, min(7.5vw, 11vh), 6.4rem); line-height: 1; letter-spacing: -0.05em;
+    margin: 0 0 1rem; font-weight: 900;
   }
   .hl { color: var(--lime); letter-spacing: -0.16em; }
   .hl .lat { letter-spacing: -0.02em; margin-right: 0.04em; }
-  .hero-lead { max-width: 34rem; font-size: clamp(1rem, 1.5vw, 1.15rem); line-height: 1.95; opacity: 0.92; }
-  .hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 2rem; }
+  .hero-lead { max-width: 40rem; font-size: clamp(0.95rem, 1.4vw, 1.08rem); line-height: 1.85; opacity: 0.92; }
+  .hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.25rem; }
   .hero-inner { position: relative; }
   .next {
     position: absolute; right: var(--gutter); bottom: clamp(2rem, 5vw, 3.5rem);
@@ -132,5 +141,25 @@ const { next } = Astro.props;
   @media (max-width: 900px) {
     .next { position: static; width: auto; margin-top: 2rem; }
   }
-  .hero-cap { font-family: var(--mono); font-size: 0.68rem; opacity: 0.55; margin-top: 2.5rem; letter-spacing: 0.03em; }
+  .hero-cap { font-family: var(--mono); font-size: 0.68rem; opacity: 0.55; margin-top: 1rem; letter-spacing: 0.03em; }
+  .hero-news {
+    display: flex; align-items: flex-start; gap: 1rem; margin-top: 1.5rem; padding-top: 0.9rem;
+    border-top: 1px solid rgba(243, 241, 234, 0.28); max-width: calc(100% - min(22rem, 34vw) - 2rem);
+  }
+  .hn-label { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lime); padding-top: 0.2rem; flex-shrink: 0; }
+  .hero-news ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 2rem; }
+  .hero-news a { display: inline-flex; gap: 0.7rem; align-items: baseline; text-decoration: none; }
+  .hero-news a:hover .hn-title { text-decoration: underline; text-underline-offset: 0.2em; }
+  .hn-title { font-weight: 700; font-size: 0.95rem; }
+  .hn-when { font-family: var(--mono); font-size: 0.72rem; opacity: 0.7; white-space: nowrap; }
+  @media (max-width: 900px) {
+    .hero-news { max-width: none; }
+    /* スマホではお知らせを「Next Event」カードより先に出す */
+    .hero-inner { display: flex; flex-direction: column; }
+    .hero-news { order: 1; }
+    .next { order: 2; }
+    .hero-cap { order: 3; }
+    .hero-news ul { flex-direction: column; gap: 0.6rem; }
+    .hero-news a { flex-direction: column; gap: 0; }
+  }
 </style>

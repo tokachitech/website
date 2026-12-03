@@ -6,35 +6,24 @@ import CommunityMap from '../components/CommunityMap.astro';
 import FollowLinks from '../components/FollowLinks.astro';
 import { getEvents } from '../lib/events';
 import { u } from '../lib/url';
+import { news } from '../lib/news';
 
 const { upcoming } = await getEvents();
 
-// お知らせ（新しいものを上に。日程が決まったイベントは connpass に登録すれば自動で載るので、ここには予告だけを書く）
-const news: { title: string; body: string; facts: [string, string][] }[] = [
-  {
-    title: '帯広の勉強会を<br />再開します。',
-    body: '2019年まで帯広で開いていた勉強会を、カチテクとして再開します。日程が決まったらイベントページでお知らせします。',
-    facts: [['第1回', '2026年度中'], ['場所', '十勝管内'], ['対象', 'どなたでも']],
-  },
-  {
-    title: '地図の話をする会を<br />計画しています。',
-    body: '畑や森林、防災、ドローン。十勝で地図や位置情報を使っている人、興味がある人が集まって話す会を予定しています。地図に詳しくなくても大丈夫です。',
-    facts: [['時期', '2027年5月以降（日程調整中）'], ['場所', '十勝管内'], ['対象', '地図・位置情報に関心のある方']],
-  },
-];
+
 ---
 <Base>
   <Fragment slot="full">
     <Hero next={upcoming[0]} />
   </Fragment>
 
-  <section class="news reveal" aria-labelledby="news-title">
+  <section id="news" class="news reveal" aria-labelledby="news-title">
     <div class="label">01 / News</div>
     <div class="news-list">
       <h2 id="news-title" class="sr-only">お知らせ</h2>
       {news.map((n) => (
         <article class="news-item">
-          <h3 set:html={n.title} />
+          <h3 set:html={n.title.replace(/\n/g, "<br />")} />
           <div>
             <p>{n.body}</p>
             <dl class="facts">
@@ -90,6 +79,7 @@ const news: { title: string; body: string; facts: [string, string][] }[] = [
   .sec-link { font-weight: 700; text-decoration: none; white-space: nowrap; }
   .sec-link:hover { text-decoration: underline; }
 
+  section.news { margin-top: clamp(2.5rem, 5vw, 4rem); }
   .news .label { align-self: start; margin-top: 0.6rem; }
   .news { display: grid; grid-template-columns: 12rem 1fr; gap: 1.5rem; padding-top: 2rem; border-top: 1px solid var(--ink); }
   .news-item { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.5rem 3rem; align-items: start; }
