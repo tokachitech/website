@@ -131,9 +131,11 @@ const nav = [
   .bar nav a[aria-current='page'] { background: var(--ink); color: var(--paper); }
   .bar nav { align-items: center; }
   .nav-sep { width: 1px; height: 1.2rem; background: var(--line); margin: 0 0.4rem; flex-shrink: 0; }
-  .bar nav a.ext { border: 1px solid var(--line); }
-  .bar nav a.ext span { font-family: var(--mono); font-size: 0.8em; margin-left: 0.25rem; opacity: 0.6; }
+  .bar nav a.ext { background: var(--ink); color: var(--paper); border: 1px solid var(--ink); }
+  .bar nav a.ext + a.ext { margin-left: 0.3rem; }
+  .bar nav a.ext span { font-family: var(--mono); font-size: 0.8em; margin-left: 0.3rem; color: var(--lime); }
   .bar nav a.ext:hover { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); }
+  .bar nav a.ext:hover span { color: var(--lime-ink); }
   @media (max-width: 760px) {
     .bar { flex-wrap: wrap; gap: 0.2rem; padding-top: 10px; }
     .brand-sub { display: none; }

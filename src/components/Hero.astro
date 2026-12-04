@@ -14,7 +14,7 @@ const { next } = Astro.props;
     <div class="hero-top">
       <span class="chip">Tokachi Tech Community</span>
     </div>
-    <h1 id="hero-title">十勝の<br /><span class="hl"><span class="lat">IT</span>コミュニティ</span></h1>
+    <h1 id="hero-title">十勝の<wbr /><span class="hl"><span class="lat">IT</span>コミュニティ</span></h1>
     <p class="hero-lead">
       農業、食、宇宙、ものづくり、行政、学校。仕事や立場はちがっても「テック」を共通の話題に集まるコミュニティです。勉強会や交流会を開いています。エンジニアでなくても、パソコンが得意でなくても参加できます。
     </p>
@@ -38,8 +38,8 @@ const { next } = Astro.props;
           <p class="next-title">第1回 日程調整中</p>
           <p class="next-venue">2026年度中に十勝管内で開催予定。決まりしだい Peatix・connpass でお知らせします。</p>
           <p class="next-actions">
-            <a class="more" href={PEATIX} target="_blank" rel="noopener">Peatix ↗</a>
-            <a class="more" href={CONNPASS} target="_blank" rel="noopener">connpass ↗</a>
+            <a class="btn small ext" href={PEATIX} target="_blank" rel="noopener">Peatix をフォロー</a>
+            <a class="btn small ext ghost" href={CONNPASS} target="_blank" rel="noopener">connpass</a>
           </p>
         </>
       )}
@@ -114,7 +114,7 @@ const { next } = Astro.props;
     font-size: clamp(2.4rem, min(7.5vw, 11vh), 6.4rem); line-height: 1; letter-spacing: -0.05em;
     margin: 0 0 1rem; font-weight: 900;
   }
-  .hl { color: var(--lime); letter-spacing: -0.16em; }
+  .hl { color: var(--lime); letter-spacing: -0.16em; white-space: nowrap; }
   .hl .lat { letter-spacing: -0.02em; margin-right: 0.04em; }
   .hero-lead { max-width: 40rem; font-size: clamp(0.95rem, 1.4vw, 1.08rem); line-height: 1.85; opacity: 0.92; }
   .hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.25rem; }
@@ -135,6 +135,8 @@ const { next } = Astro.props;
   .next-venue { font-size: 0.85rem; opacity: 0.8; margin-top: 0.3rem !important; line-height: 1.6; }
   .next-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: 0.9rem !important; }
   .next .more { font-weight: 700; font-size: 0.9rem; }
+  .next-actions { gap: 0.6rem !important; }
+  .btn.ext::after { content: '↗'; }
   .btn.small { padding: 0.5rem 1rem; font-size: 0.88rem; }
   @media (max-width: 900px) {
     .next { position: static; width: auto; margin-top: 2rem; }
