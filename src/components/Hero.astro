@@ -48,7 +48,7 @@ const { next } = Astro.props;
       <span class="hn-label">News</span>
       <ul>
         {news.map((n) => (
-          <li><a href={u('/#news')}><span class="hn-title">{n.title.replace(/\n/g, '')}</span><span class="hn-when">{n.when}</span></a></li>
+          <li><a href={u('/#news')}><span class="hn-title">{n.title}</span><span class="hn-when">{n.when}</span></a></li>
         ))}
       </ul>
     </div>

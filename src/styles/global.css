@@ -62,6 +62,8 @@ pre code { padding: 0; background: none; color: inherit; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 main { padding: 0 0 6rem; }
 
+/* 日本語の見出しは文節の切れ目で自然に折り返す（対応ブラウザのみ） */
+h1, h2, h3, .lead { word-break: auto-phrase; text-wrap: balance; }
 h1, h2, h3 { font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; font-feature-settings: 'palt'; }
 h1 { font-size: clamp(2.4rem, 7vw, 5.2rem); margin: 0 0 1.2rem; font-weight: 900; letter-spacing: -0.035em; line-height: 1.08; }
 h2 { font-size: clamp(1.6rem, 3.6vw, 2.6rem); margin: 4.5rem 0 1.5rem; }
