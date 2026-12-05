@@ -15,7 +15,7 @@ const { upcoming, past } = await getEvents();
   {upcoming.length > 0 ? <EventList events={upcoming} /> : (
     <p class="muted">現在予定しているイベントはありません。</p>
   )}
-  <p>イベントの詳細と申し込みは connpass・Peatix の各イベントページをご覧ください。新しいイベントのお知らせを受け取るには、どちらかをフォローしてください。</p>
+  <p>新しいイベントのお知らせを受け取るには、Peatix か connpass のグループをフォローしてください。</p>
   <FollowLinks />
 
   {past.length > 0 && (

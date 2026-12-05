@@ -1,0 +1,91 @@
+---
+// イベント詳細ページ。内容はすべて connpass のフィードと src/data/event-settings.ts から作る
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import EventImage from '../../components/EventImage.astro';
+import { getEvents, type Ev } from '../../lib/events';
+import { u, formatDateTime } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const { all } = await getEvents();
+  return all.map((ev) => ({ params: { id: ev.id }, props: { ev } }));
+}
+const { ev } = Astro.props as { ev: Ev };
+const past = (ev.end ?? ev.start).getTime() < Date.now();
+const gsi = ev.location ? `https://maps.gsi.go.jp/#17/${ev.location[1]}/${ev.location[0]}/` : undefined;
+const rows: [string, string][] = [
+  ['日時', formatDateTime(ev.start, ev.end)],
+  ...(ev.reception ? [['受付開始', ev.reception] as [string, string]] : []),
+  ['会場', ev.online ? 'オンライン' : [ev.venue, ev.address].filter(Boolean).join('　')],
+  ...(ev.fee ? [['参加費', ev.fee] as [string, string]] : []),
+  ...(ev.parking ? [['駐車場', ev.parking] as [string, string]] : []),
+];
+const description = ev.intro[0] ?? `${ev.title}（${formatDateTime(ev.start, ev.end)}）`;
+---
+<Base title={ev.title} description={description}>
+  <PageHead label={past ? 'Event · Archive' : 'Event'} title={ev.title}>
+    {ev.intro.map((p) => <p class="lead">{p}</p>)}
+  </PageHead>
+
+  <div class="ev">
+    <div class="ev-main">
+      <EventImage ev={ev} eager />
+
+      {ev.timetable.length > 0 && (
+        <section>
+          <h2>タイムテーブル</h2>
+          <ol class="tt">
+            {ev.timetable.map((r) => <li><span class="t">{r.time}</span><span>{r.label}</span></li>)}
+          </ol>
+          {ev.timetableNote && <p class="muted note">{ev.timetableNote}</p>}
+        </section>
+      )}
+
+      {ev.sections.map((s) => (
+        <section class="prose">
+          <h2>{s.title}</h2>
+          <Fragment set:html={s.html} />
+        </section>
+      ))}
+    </div>
+
+    <aside class="ev-side" aria-label="開催概要と申し込み">
+      <dl class="facts">
+        {rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+      {gsi && <p class="map-link"><a href={gsi} target="_blank" rel="noopener">地図で場所を見る（地理院地図）↗</a></p>}
+      {past ? (
+        <p class="muted">このイベントは終了しました。</p>
+      ) : (
+        <p class="actions">
+          <a class="btn apply" href={ev.applyUrl} target="_blank" rel="noopener">{ev.applyLabel}</a>
+          {ev.applyExternal && <a class="sub" href={ev.url} target="_blank" rel="noopener">イベント詳細（connpass）↗</a>}
+        </p>
+      )}
+      {past && <p><a class="sub" href={ev.url} target="_blank" rel="noopener">イベントページ（connpass）↗</a></p>}
+    </aside>
+  </div>
+
+  <p class="back"><a href={u('/events/')}>← イベント一覧へ</a></p>
+</Base>
+
+<style>
+  .ev { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  .ev-side { position: sticky; top: 88px; border: 1px solid var(--ink); border-radius: var(--radius); padding: 1.4rem; background: var(--paper); }
+  @media (max-width: 860px) { .ev { grid-template-columns: 1fr; } .ev-side { position: static; order: -1; } }
+  section h2 { font-size: clamp(1.3rem, 2.4vw, 1.7rem); margin: 2.5rem 0 1rem; }
+  .facts { margin: 0; border-top: 1px solid var(--line); }
+  .facts div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.5rem; padding: 0.75rem 0; border-bottom: 1px solid var(--line); }
+  .facts dt { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); padding-top: 0.2rem; }
+  .facts dd { margin: 0; font-weight: 700; }
+  .map-link { font-size: 0.88rem; margin: 0.8rem 0 0; }
+  .actions { display: flex; flex-direction: column; align-items: stretch; gap: 0.8rem; margin: 1.4rem 0 0; }
+  .btn.apply { justify-content: center; font-size: 1.05rem; padding: 1rem 1.4rem; }
+  .btn.apply::after { content: '↗'; }
+  .sub { text-align: center; font-size: 0.9rem; font-weight: 700; }
+  .tt { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .tt li { display: grid; grid-template-columns: 5rem minmax(0, 1fr); padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+  .t { font-family: var(--mono); font-weight: 500; color: var(--muted); }
+  .note { font-size: 0.85rem; margin-top: 0.8rem; }
+  .back { margin-top: 3rem; font-weight: 700; }
+</style>

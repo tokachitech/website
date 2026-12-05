@@ -1,0 +1,32 @@
+---
+// イベント画像。画像が無いイベントは、ブランドの区画パターンと日付で代わりの絵を出す（16:9 固定でレイアウトを崩さない）
+import type { Ev } from '../lib/events';
+import { u } from '../lib/url';
+import LogoMark from './LogoMark.astro';
+
+interface Props { ev: Ev; class?: string; eager?: boolean; }
+const { ev, class: cls, eager = false } = Astro.props;
+const md = new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric' }).format(ev.start);
+---
+<div class:list={['ev-img', cls]}>
+  {ev.image ? (
+    <img src={u(`/${ev.image}`)} alt={ev.title} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  ) : (
+    <div class="ph" aria-hidden="true">
+      <LogoMark size={48} />
+      <span>{md}</span>
+    </div>
+  )}
+</div>
+<style>
+  .ev-img { aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--ink); }
+  .ev-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ph {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 0.8rem;
+    color: #edeee6; font-weight: 800; font-size: clamp(1.2rem, 3vw, 1.8rem); letter-spacing: -0.02em;
+    background:
+      repeating-linear-gradient(-12deg, transparent 0 22px, rgba(237, 238, 230, 0.05) 22px 24px),
+      repeating-linear-gradient(78deg, transparent 0 22px, rgba(237, 238, 230, 0.05) 22px 24px),
+      var(--ink);
+  }
+</style>

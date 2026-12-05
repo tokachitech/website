@@ -1,5 +1,5 @@
 ---
-import { formatDate } from '../lib/url';
+import { formatDate, u } from '../lib/url';
 import { getEvents } from '../lib/events';
 
 interface Props {
@@ -16,8 +16,8 @@ const events = (await getEvents()).all
     properties: {
       name: e.title,
       date: formatDate(e.start),
-      venue: e.place,
-      href: e.url,
+      venue: e.venue ?? e.place,
+      href: u(`/events/${e.id}/`),
       past: (e.end ?? e.start).getTime() < Date.now(),
     },
   }));
@@ -106,7 +106,7 @@ const eventsGeoJSON = JSON.stringify({ type: 'FeatureCollection', features: even
         map.on('mouseleave', layer, () => (map.getCanvas().style.cursor = ''));
       };
       popup('events', (p) =>
-        `<strong><a href="${esc(p.href)}" target="_blank" rel="noopener">${esc(p.name)}</a></strong><br>${esc(p.date)}<br>${esc(p.venue)}`);
+        `<strong><a href="${esc(p.href)}">${esc(p.name)}</a></strong><br>${esc(p.date)}<br>${esc(p.venue)}`);
     });
 
     el.parentElement?.querySelectorAll<HTMLInputElement>('input[name="basemap"]').forEach((r) =>

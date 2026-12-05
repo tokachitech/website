@@ -1,5 +1,7 @@
 ---
 import type { Ev } from '../lib/events';
+import { u } from '../lib/url';
+import EventImage from './EventImage.astro';
 
 interface Props { events: Ev[]; past?: boolean; }
 const { events, past = false } = Astro.props;
@@ -16,14 +18,15 @@ const parts = (d: Date) => {
     const d = parts(e.start);
     return (
       <li class="reveal">
-        <a href={e.url} target="_blank" rel="noopener">
+        <a href={u(`/events/${e.id}/`)}>
           <div class="date"><span class="y">{d.y}</span><span class="md">{d.md}</span><span class="w">{d.w}</span></div>
           <div class="body">
             <h3>{e.title}</h3>
-            <p class="meta">{fmtTime(e.start, e.end)}　{e.place}</p>
-            <p class="src">{past ? 'connpass で見る' : 'connpass で詳細を見る・申し込む'}</p>
+            <p class="meta">{fmtTime(e.start, e.end)}　{e.venue ?? e.place}</p>
+            {e.fee && <p class="meta">参加費：{e.fee}</p>}
+            <p class="src">{past ? '詳細を見る' : '詳細を見る・申し込む'}</p>
           </div>
-          <span class="go" aria-hidden="true">↗</span>
+          <EventImage ev={e} class="thumb" />
         </a>
       </li>
     );
@@ -32,16 +35,18 @@ const parts = (d: Date) => {
 <style>
   .events { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--ink); }
   .events li { border-bottom: 1px solid var(--line); }
-  .events a { display: grid; grid-template-columns: 11rem 1fr auto; gap: 1.5rem; padding: 1.6rem 0.5rem; text-decoration: none; transition: background 0.2s ease; border-radius: 8px; }
+  .events a { display: grid; grid-template-columns: 9rem minmax(0, 1fr) 14rem; gap: 1.5rem; align-items: center; padding: 1.4rem 0.5rem; text-decoration: none; transition: background 0.2s ease; border-radius: 8px; }
   .events a:hover { background: var(--paper-2); }
-  .date { display: flex; flex-direction: column; line-height: 1.05; }
+  .date { display: flex; flex-direction: column; line-height: 1.05; align-self: start; }
   .y { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
   .md { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
   .w { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
   h3 { margin: 0.2rem 0 0.3rem; font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 900; }
   .meta { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin: 0; }
-  .src { margin: 0.5rem 0 0; font-size: 0.85rem; font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
-  .go { font-family: var(--mono); font-size: 1.5rem; align-self: center; transition: transform 0.2s ease; }
-  .events a:hover .go { transform: translateX(4px); }
-  @media (max-width: 600px) { .events a { grid-template-columns: 1fr; gap: 0.3rem; } .go { display: none; } }
+  .src { margin: 0.6rem 0 0; font-size: 0.85rem; font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+  @media (max-width: 760px) {
+    .events a { grid-template-columns: 1fr; gap: 0.5rem; }
+    .date { flex-direction: row; gap: 0.6rem; align-items: baseline; }
+    .events :global(.thumb) { order: -1; }
+  }
 </style>

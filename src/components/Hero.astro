@@ -3,6 +3,7 @@ import type { Ev } from '../lib/events';
 import { u, formatDateTime } from '../lib/url';
 import { PEATIX, CONNPASS } from '../lib/site';
 import { news } from '../lib/news';
+import EventImage from './EventImage.astro';
 
 interface Props { next?: Ev; }
 const { next } = Astro.props;
@@ -26,17 +27,20 @@ const { next } = Astro.props;
       <p class="next-label"><span class="dot" aria-hidden="true"></span>Next Event</p>
       {next ? (
         <>
+          {next.image && <a href={u(`/events/${next.id}/`)} class="next-img"><EventImage ev={next} /></a>}
           <p class="next-date">{formatDateTime(next.start, next.end)}</p>
-          <p class="next-title"><a href={next.url} target="_blank" rel="noopener">{next.title}</a></p>
-          <p class="next-venue">{next.place}</p>
+          <p class="next-title"><a href={u(`/events/${next.id}/`)}>{next.title}</a></p>
+          <p class="next-venue">{next.online ? 'オンライン' : (next.venue ?? next.place)}{next.fee && `　参加費：${next.fee}`}</p>
           <p class="next-actions">
-            <a class="btn small" href={next.url} target="_blank" rel="noopener">詳細・申し込み</a>
+            <a class="btn small ext" href={next.applyUrl} target="_blank" rel="noopener">{next.applyLabel}</a>
+            <a class="more" href={u(`/events/${next.id}/`)}>詳細</a>
+            {next.applyExternal && <a class="more" href={next.url} target="_blank" rel="noopener">connpass ↗</a>}
           </p>
         </>
       ) : (
         <>
-          <p class="next-title">12月 ミートアップ</p>
-          <p class="next-venue">12月に十勝管内で開催予定。日程が決まりしだい Peatix・connpass でお知らせします。</p>
+          <p class="next-title">次回は準備中です</p>
+          <p class="next-venue">日程が決まりしだい Peatix・connpass でお知らせします。</p>
           <p class="next-actions">
             <a class="btn small ext" href={PEATIX} target="_blank" rel="noopener">Peatix をフォロー</a>
             <a class="btn small ext ghost" href={CONNPASS} target="_blank" rel="noopener">connpass</a>
@@ -119,9 +123,15 @@ const { next } = Astro.props;
   .hero-lead { max-width: 40rem; font-size: clamp(0.95rem, 1.4vw, 1.08rem); line-height: 1.85; opacity: 0.92; }
   .hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.25rem; }
   .hero-inner { position: relative; }
+  /* PC：大見出しは全幅、その下の段で紹介文・ボタン・お知らせ（左）と Next Event カード（右）を並べる */
+  @media (min-width: 901px) {
+    .hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) min(22rem, 34vw); column-gap: 2.5rem; align-content: end; }
+    .hero-inner > * { grid-column: 1; align-self: start; }
+    .hero-inner > h1 { grid-column: 1 / -1; }
+    .hero-inner > .next { grid-column: 2; grid-row: 3 / span 4; align-self: end; }
+  }
   .next {
-    position: absolute; right: var(--gutter); bottom: clamp(2rem, 5vw, 3.5rem);
-    width: min(22rem, 34vw); padding: 1.2rem 1.3rem;
+    padding: 1.2rem 1.3rem;
     background: rgba(15, 17, 13, 0.55); border: 1px solid rgba(243, 241, 234, 0.22); border-radius: var(--radius);
     backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3);
   }
@@ -133,18 +143,19 @@ const { next } = Astro.props;
   .next-title { font-weight: 900; font-size: 1.25rem; line-height: 1.4; margin-top: 0.3rem !important; }
   .next-title a { text-decoration: none; }
   .next-venue { font-size: 0.85rem; opacity: 0.8; margin-top: 0.3rem !important; line-height: 1.6; }
+  .next-img { display: block; margin: 0.7rem 0 0.2rem; }
   .next-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: 0.9rem !important; }
   .next .more { font-weight: 700; font-size: 0.9rem; }
   .next-actions { gap: 0.6rem !important; }
   .btn.ext::after { content: '↗'; }
   .btn.small { padding: 0.5rem 1rem; font-size: 0.88rem; }
   @media (max-width: 900px) {
-    .next { position: static; width: auto; margin-top: 2rem; }
+    .next { margin-top: 2rem; }
   }
   .hero-cap { font-family: var(--mono); font-size: 0.68rem; opacity: 0.55; margin-top: 1rem; letter-spacing: 0.03em; }
   .hero-news {
     display: flex; align-items: flex-start; gap: 1rem; margin-top: 1.5rem; padding-top: 0.9rem;
-    border-top: 1px solid rgba(243, 241, 234, 0.28); max-width: calc(100% - min(22rem, 34vw) - 2rem);
+    border-top: 1px solid rgba(243, 241, 234, 0.28); 
   }
   .hn-label { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lime); padding-top: 0.2rem; flex-shrink: 0; }
   .hero-news ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem 2rem; }
