@@ -1,5 +1,5 @@
 ---
-// イベント画像。画像が無いイベントは、ブランドの区画パターンと日付で代わりの絵を出す（16:9 固定でレイアウトを崩さない）
+// イベント画像（元の縦横比で表示）。画像が無いイベントは、ブランドの区画パターンと日付で代わりの絵を出す（16:9 固定でレイアウトを崩さない）
 import type { Ev } from '../lib/events';
 import { u } from '../lib/url';
 import LogoMark from './LogoMark.astro';
@@ -8,7 +8,7 @@ interface Props { ev: Ev; class?: string; eager?: boolean; }
 const { ev, class: cls, eager = false } = Astro.props;
 const md = new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric' }).format(ev.start);
 ---
-<div class:list={['ev-img', cls]}>
+<div class:list={['ev-img', cls, ev.image && 'has-img']}>
   {ev.image ? (
     <img src={u(`/${ev.image}`)} alt={ev.title} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   ) : (
@@ -21,6 +21,9 @@ const md = new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', month: 'nu
 <style>
   .ev-img { aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: var(--ink); }
   .ev-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* 文字入りのバナーが切れないよう、画像は元の縦横比で表示する */
+  .ev-img.has-img { aspect-ratio: auto; background: transparent; }
+  .ev-img.has-img img { height: auto; }
   .ph {
     width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 0.8rem;
     color: #edeee6; font-weight: 800; font-size: clamp(1.2rem, 3vw, 1.8rem); letter-spacing: -0.02em;
