@@ -15,7 +15,7 @@ const { next } = Astro.props;
     <div class="hero-top">
       <span class="chip">Tokachi Tech Community</span>
     </div>
-    <h1 id="hero-title">十勝の<wbr /><span class="hl"><span class="lat">IT</span>コミュニティ</span></h1>
+    <h1 id="hero-title"><span class="hl">十勝</span>の<wbr /><span class="it"><span class="lat">IT</span>コミュニティ</span></h1>
     <p class="hero-lead">
       農業、食、宇宙、ものづくり、行政、学校。仕事や立場はちがっても「テック」を共通の話題に集まるコミュニティです。勉強会や交流会を開いています。エンジニアでなくても、パソコンが得意でなくても参加できます。
     </p>
@@ -118,8 +118,9 @@ const { next } = Astro.props;
     font-size: clamp(2.4rem, min(7.5vw, 11vh), 6.4rem); line-height: 1; letter-spacing: -0.05em;
     margin: 0 0 1rem; font-weight: 900;
   }
-  .hl { color: var(--lime); letter-spacing: -0.16em; white-space: nowrap; }
-  .hl .lat { letter-spacing: -0.02em; margin-right: 0.04em; }
+  .hl { color: var(--lime); }
+  .it { letter-spacing: -0.16em; white-space: nowrap; }
+  .it .lat { letter-spacing: -0.02em; margin-right: 0.04em; }
   .hero-lead { max-width: 40rem; font-size: clamp(0.95rem, 1.4vw, 1.08rem); line-height: 1.85; opacity: 0.92; }
   .hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.25rem; }
   .hero-inner { position: relative; }

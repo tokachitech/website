@@ -1,10 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import EventList from '../components/EventList.astro';
 import FollowLinks from '../components/FollowLinks.astro';
 import { getEvents } from '../lib/events';
-import { u } from '../lib/url';
+import { u, formatDateTime } from '../lib/url';
 import { news } from '../lib/news';
 
 const { upcoming } = await getEvents();
@@ -17,9 +16,24 @@ const { upcoming } = await getEvents();
   </Fragment>
 
   <section id="news" class="news reveal" aria-labelledby="news-title">
-    <div class="label">01 / News</div>
+    <div class="label">01 / News &amp; Events</div>
     <div class="news-list">
-      <h2 id="news-title" class="sr-only">お知らせ</h2>
+      <h2 id="news-title" class="sr-only">お知らせとイベント</h2>
+      {upcoming.length > 0 ? (
+        <ul class="ev-rows">
+          {upcoming.slice(0, 3).map((e) => (
+            <li class="ev-row">
+              <span class="ev-tag">Event</span>
+              <span class="ev-when">{formatDateTime(e.start, e.end)}</span>
+              <a class="ev-title" href={u(`/events/${e.id}/`)}>{e.title}</a>
+              <span class="ev-where">{e.online ? 'オンライン' : (e.venue ?? e.place)}</span>
+              <a class="ev-apply" href={e.applyUrl} target="_blank" rel="noopener">{e.applyLabel} ↗</a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="muted ev-none">次のイベントの日程が決まりしだい、ここと Peatix・connpass でお知らせします。</p>
+      )}
       {news.map((n) => (
         <article class="news-item">
           <h3>{n.title}</h3>
@@ -32,28 +46,13 @@ const { upcoming } = await getEvents();
           </div>
         </article>
       ))}
+      <p class="all-link"><a href={u('/events/')}>すべてのイベントを見る →</a></p>
+      <FollowLinks />
     </div>
-  </section>
-
-  <section aria-labelledby="events-title">
-    <div class="sec-head reveal">
-      <div class="label">02 / Events</div>
-      <h2 id="events-title">次のイベント</h2>
-      <a class="sec-link" href={u('/events/')}>すべて見る →</a>
-    </div>
-    {upcoming.length > 0 ? (
-      <EventList events={upcoming.slice(0, 3)} />
-    ) : (
-      <div class="empty reveal">
-        <p class="empty-big">日程調整中</p>
-        <p class="muted">次のイベントの日程が決まりしだい、ここと Peatix・connpass でお知らせします。</p>
-      </div>
-    )}
-    <FollowLinks />
   </section>
 
   <section class="cta reveal" aria-labelledby="cta-title">
-    <div class="label">03 / Join</div>
+    <div class="label">02 / Join</div>
     <h2 id="cta-title">一緒に運営する人を探しています。</h2>
     <p>いまは1人で運営しています。企画、会場、当日の手伝い、サイトの更新。できる範囲で関わってくれる人を募集しています。</p>
     <a class="btn" href={u('/join/')}>参加方法を見る</a>
@@ -73,6 +72,21 @@ const { upcoming } = await getEvents();
   .news .label { align-self: start; margin-top: 0.6rem; }
   .news { display: grid; grid-template-columns: 12rem 1fr; gap: 1.5rem; padding-top: 2rem; border-top: 1px solid var(--ink); }
   .news-item { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.5rem 3rem; align-items: start; }
+  .ev-rows { list-style: none; margin: 0 0 2.5rem; padding: 0; border-top: 1px solid var(--ink); }
+  .ev-row { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: 'tag when title apply' 'tag when where apply'; column-gap: 1.2rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .ev-tag { grid-area: tag; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; background: var(--lime); color: var(--lime-ink); padding: 0.15rem 0.5rem; border-radius: 4px; }
+  .ev-when { grid-area: when; font-family: var(--mono); font-size: 0.85rem; font-weight: 500; }
+  .ev-title { grid-area: title; font-weight: 900; font-size: 1.1rem; text-decoration: none; }
+  .ev-title:hover { text-decoration: underline; }
+  .ev-where { grid-area: where; font-size: 0.85rem; color: var(--muted); }
+  .ev-apply { grid-area: apply; font-weight: 700; font-size: 0.9rem; white-space: nowrap; background: var(--ink); color: var(--paper); padding: 0.5rem 1rem; border-radius: 999px; text-decoration: none; }
+  .ev-apply:hover { background: var(--lime); color: var(--lime-ink); }
+  @media (max-width: 760px) {
+    .ev-row { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'tag when' 'title title' 'where where' 'apply apply'; row-gap: 0.3rem; }
+    .ev-apply { justify-self: start; margin-top: 0.4rem; }
+  }
+  .ev-none { margin: 0 0 2rem; }
+  .all-link { margin: 2rem 0 0; font-weight: 700; }
   .news-item + .news-item { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
   .news-item h3 { margin: 0; font-size: clamp(1.7rem, 3.6vw, 2.8rem); font-weight: 900; letter-spacing: -0.035em; line-height: 1.2; }
   .news-item p { margin-top: 0; }
