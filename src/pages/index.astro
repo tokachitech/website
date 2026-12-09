@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import EventList from '../components/EventList.astro';
-import CommunityMap from '../components/CommunityMap.astro';
 import FollowLinks from '../components/FollowLinks.astro';
 import { getEvents } from '../lib/events';
 import { u } from '../lib/url';
@@ -29,6 +28,7 @@ const { upcoming } = await getEvents();
             <dl class="facts">
               {n.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
             </dl>
+            {n.link && <p class="news-link"><a class="btn" href={n.link.href} target="_blank" rel="noopener">{n.link.label}</a></p>}
           </div>
         </article>
       ))}
@@ -52,18 +52,8 @@ const { upcoming } = await getEvents();
     <FollowLinks />
   </section>
 
-  <section aria-labelledby="map-title">
-    <div class="sec-head reveal">
-      <div class="label">03 / Map</div>
-      <h2 id="map-title">開催マップ</h2>
-      <a class="sec-link" href={u('/map/')}>大きな地図で見る →</a>
-    </div>
-    <p class="muted map-note">これまでとこれからのイベントの会場です。</p>
-    <div class="reveal"><CommunityMap height="420px" controls={false} /></div>
-  </section>
-
   <section class="cta reveal" aria-labelledby="cta-title">
-    <div class="label">04 / Join</div>
+    <div class="label">03 / Join</div>
     <h2 id="cta-title">一緒に運営する人を探しています。</h2>
     <p>いまは1人で運営しています。企画、会場、当日の手伝い、サイトの更新。できる範囲で関わってくれる人を募集しています。</p>
     <a class="btn" href={u('/join/')}>参加方法を見る</a>
@@ -86,6 +76,8 @@ const { upcoming } = await getEvents();
   .news-item + .news-item { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); }
   .news-item h3 { margin: 0; font-size: clamp(1.7rem, 3.6vw, 2.8rem); font-weight: 900; letter-spacing: -0.035em; line-height: 1.2; }
   .news-item p { margin-top: 0; }
+  .news-link { margin: 1.2rem 0 0; }
+  .news-link .btn::after { content: '↗'; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .facts { margin: 1.5rem 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
   .facts div { display: grid; grid-template-columns: 6rem 1fr; padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
@@ -96,7 +88,6 @@ const { upcoming } = await getEvents();
 
   .empty { border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 2.5rem); background: repeating-linear-gradient(-45deg, transparent 0 14px, var(--paper-2) 14px 15px); }
   .empty-big { font-size: clamp(2rem, 6vw, 4rem); font-weight: 900; letter-spacing: -0.04em; margin: 0; line-height: 1.1; }
-  .map-note { margin: -1rem 0 1.2rem; }
 
   .cta { background: var(--ink); color: var(--paper); border-radius: calc(var(--radius) * 1.5); padding: clamp(2rem, 6vw, 4.5rem); position: relative; overflow: hidden; }
   .cta h2 { margin: 1.2rem 0 1rem; font-size: clamp(2rem, 5vw, 3.8rem); font-weight: 900; letter-spacing: -0.035em; }
