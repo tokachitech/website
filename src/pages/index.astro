@@ -68,9 +68,9 @@ const { upcoming } = await getEvents();
   .sec-link { font-weight: 700; text-decoration: none; white-space: nowrap; }
   .sec-link:hover { text-decoration: underline; }
 
-  section.news { margin-top: clamp(2.5rem, 5vw, 4rem); }
+  section.news { margin-top: clamp(2.5rem, 5vw, 4rem); background: var(--panel); border: 1px solid var(--line); border-radius: calc(var(--radius) * 1.5); padding: clamp(1.5rem, 4vw, 3rem); }
   .news .label { align-self: start; margin-top: 0.6rem; }
-  .news { display: grid; grid-template-columns: 12rem 1fr; gap: 1.5rem; padding-top: 2rem; border-top: 1px solid var(--ink); }
+  .news { display: grid; grid-template-columns: 12rem 1fr; gap: 1.5rem; }
   .news-item { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.5rem 3rem; align-items: start; }
   .ev-rows { list-style: none; margin: 0 0 2.5rem; padding: 0; border-top: 1px solid var(--ink); }
   .ev-row { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: 'tag when title apply' 'tag when where apply'; column-gap: 1.2rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--line); }

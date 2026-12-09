@@ -23,19 +23,7 @@
   --font-jp: 'Zen Kaku Gothic New', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --paper: #0e100c;
-    --paper-2: #171a14;
-    --ink: #edeee6;
-    --ink-2: #c9cbc2;
-    --muted: #9a9e93;
-    --line: rgba(237, 238, 230, 0.14);
-    --field: #8fc79b;
-    --soil: #d9a272;
-    color-scheme: dark;
-  }
+  --panel: #ffffff;
 }
 
 @view-transition { navigation: auto; }

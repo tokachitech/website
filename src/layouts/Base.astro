@@ -112,8 +112,7 @@ const nav = [
   .skip:focus { left: 1rem; }
   .site-header {
     position: sticky; top: 0; z-index: 50;
-    background: color-mix(in srgb, var(--paper) 78%, transparent);
-    backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    background: var(--paper);
     border-bottom: 1px solid var(--line);
     view-transition-name: header;
   }
@@ -143,7 +142,6 @@ const nav = [
   }
 
   .site-footer { background: var(--ink); color: var(--paper); padding: 4rem 0 2rem; overflow: hidden; }
-  @media (prefers-color-scheme: dark) { .site-footer { background: #050604; color: #edeee6; } }
   .foot-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; }
   .foot-title { font-weight: 900; font-size: 1.5rem; margin: 0; }
   .foot-text { opacity: 0.7; max-width: 26rem; }
