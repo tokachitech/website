@@ -30,6 +30,7 @@ const description = ev.intro[0] ?? `${ev.title}（${formatDateTime(ev.start, ev.
   <div class="ev">
     <div class="ev-main">
       <EventImage ev={ev} eager />
+      {ev.imageOriginal && <p class="img-dl"><a href={u(`/${ev.imageOriginal}`)} download={`kachitech-event-${ev.id}.png`}>バナー画像（元のサイズ・PNG）をダウンロード</a></p>}
 
       {ev.timetable.length > 0 && (
         <section>
@@ -88,4 +89,5 @@ const description = ev.intro[0] ?? `${ev.title}（${formatDateTime(ev.start, ev.
   .t { font-family: var(--mono); font-weight: 500; color: var(--muted); }
   .note { font-size: 0.85rem; margin-top: 0.8rem; }
   .back { margin-top: 3rem; font-weight: 700; }
+  .img-dl { margin: 0.6rem 0 0; font-size: 0.85rem; text-align: right; }
 </style>

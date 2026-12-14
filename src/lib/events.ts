@@ -40,8 +40,10 @@ export interface Ev {
   applyLabel: string;
   /** 申し込み先が connpass 以外か */
   applyExternal: boolean;
-  /** public/ からのパス（無ければ undefined） */
+  /** 表示用画像の public/ からのパス（無ければ undefined） */
   image?: string;
+  /** 元画像（PNG）の public/ からのパス。使い回し用にダウンロードできる */
+  imageOriginal?: string;
 }
 
 // CONNPASS_FEED を指定すると別のフィードを読む（取得失敗時の確認などに使う）
@@ -102,12 +104,10 @@ function parseDescription(html: string) {
   return { intro, facts, timetable, timetableNote, sections };
 }
 
-const findImage = (id: string) => {
-  for (const ext of ['webp', 'jpg', 'jpeg', 'png']) {
-    if (fs.existsSync(path.join(process.cwd(), 'public', 'events', `${id}.${ext}`))) return `events/${id}.${ext}`;
-  }
-  return undefined;
-};
+const hasFile = (f: string) => fs.existsSync(path.join(process.cwd(), 'public', f));
+/** 表示用は軽い順（webp → jpg → png）、元画像は png */
+const findImage = (id: string) => ['webp', 'jpg', 'jpeg', 'png'].map((ext) => `events/${id}.${ext}`).find(hasFile);
+const findOriginal = (id: string) => [`events/${id}.png`].find(hasFile);
 
 const serviceName = (url: string) =>
   /peatix\.com/.test(url) ? 'Peatix' : /connpass\.com/.test(url) ? 'connpass' : /docs\.google\.com\/forms|forms\.gle/.test(url) ? 'フォーム' : '申し込みページ';
@@ -179,6 +179,7 @@ async function load(): Promise<Ev[]> {
       applyLabel: setting.applyLabel ?? `${serviceName(applyUrl)}で申し込む`,
       applyExternal: applyUrl !== url,
       image: setting.image ?? findImage(id),
+      imageOriginal: findOriginal(id),
     });
   }
   return events;

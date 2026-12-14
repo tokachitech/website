@@ -30,7 +30,7 @@ npm run build    # dist/ に出力
 | タイムテーブル | イベント説明の「■ タイムテーブル」の箇条書き（`19:00　内容` の形） |
 | 冒頭の説明・その他の見出し | イベント説明の本文（「お申し込み」の見出しは表示しない） |
 | 申し込み先 | `src/data/event-settings.ts`（未設定なら connpass のイベントページ） |
-| イベント画像 | `public/events/<イベントID>.(webp\|jpg\|jpeg\|png)`（無ければ代わりの絵） |
+| イベント画像 | `public/events/<イベントID>.webp`（表示用）と `.png`（元画像）。`npm run event-image` で作成。無ければ代わりの絵 |
 | 地図の位置 | 開催場所の住所を国土地理院の住所検索 API で座標に変換 |
 
 - 開催予定・開催済みは終了日時で自動に分かれ、トップの「Next Event」、イベント一覧、イベント詳細（`/events/<ID>/`）、マップに表示されます
@@ -42,7 +42,7 @@ npm run build    # dist/ に出力
 1. （Peatix で申し込みを受ける場合）Peatix にイベントを作り、URL を控える
 2. connpass にイベントを作る。説明に「■ 開催概要」（会場・受付開始・参加費・駐車場・住所）と「■ タイムテーブル」を箇条書きで書く
 3. 申し込みを connpass 以外で受ける場合は、`src/data/event-settings.ts` にイベント ID と `applyUrl` を追加する
-4. イベント画像があれば `public/events/<イベントID>.png` に置く
+4. イベント画像があれば `npm run event-image -- <イベントID> <PeatixのイベントURL か画像ファイル>` で取り込む
 5. connpass でイベントを公開し、3・4 をした場合は main に push する
 6. 予告として `src/lib/news.ts` に書いていたお知らせがあれば消す
 
