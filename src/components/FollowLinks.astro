@@ -1,7 +1,13 @@
 ---
-import { PEATIX, CONNPASS } from '../lib/site';
+import { PEATIX, CONNPASS, DISCORD } from '../lib/site';
 ---
 <div class="follow">
+  <a class="fl chat" href={DISCORD} target="_blank" rel="noopener">
+    <span class="kicker">公開チャット</span>
+    <span class="svc">Discord<span class="free">誰でも参加できます</span></span>
+    <span class="txt">イベントの感想や情報交換、ちょっとした質問はこちらで。登録してすぐ参加できます。</span>
+    <span class="cta">Discordに参加する<span aria-hidden="true">↗</span></span>
+  </a>
   <a class="fl" href={PEATIX} target="_blank" rel="noopener">
     <span class="svc">Peatix</span>
     <span class="txt">グループをフォローすると、新しいイベントのお知らせが届きます。</span>
@@ -32,4 +38,12 @@ import { PEATIX, CONNPASS } from '../lib/site';
   }
   .cta span { font-family: var(--mono); }
   .fl:hover .cta { background: #d8ff5c; }
+  /* 公開チャットは全幅で目立たせる（明るい背景＋濃い文字） */
+  .fl.chat { grid-column: 1 / -1; background: var(--lime); color: var(--lime-ink); }
+  .chat .kicker { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; font-weight: 500; }
+  .chat .svc { display: flex; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; }
+  .chat .free { font-size: 0.9rem; font-weight: 700; background: var(--lime-ink); color: var(--lime); padding: 0.15rem 0.7rem; border-radius: 999px; letter-spacing: 0; }
+  .chat .txt { opacity: 1; }
+  .chat .cta { background: var(--lime-ink); color: var(--lime); }
+  .fl.chat:hover .cta { background: #2b2e27; }
 </style>

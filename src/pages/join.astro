@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { u } from '../lib/url';
+import { DISCORD } from '../lib/site';
 import FollowLinks from '../components/FollowLinks.astro';
 ---
 <Base title="参加する" description="カチテクへの参加方法">
@@ -13,13 +14,17 @@ import FollowLinks from '../components/FollowLinks.astro';
     <h2>一緒に運営してくれる人を探しています</h2>
     <p>カチテクはいま1人で運営しています。勉強会の企画、会場探し、当日の手伝い、告知など、できる範囲で関わってくれる人を募集しています。十勝近郊にお住まい・お勤めの方は、イベントの場で声をかけてください。</p>
 
+    <h2>公開チャット（Discord）に参加する</h2>
+    <p>Discord に、誰でも参加できる公開チャットがあります。イベントの感想や情報交換、ちょっとした質問など、イベントの日以外もここで話せます。</p>
+    <p><a class="btn" href={DISCORD} target="_blank" rel="noopener">Discordに参加する</a></p>
+
     <h2>イベントに来る</h2>
     <p>イベントの申し込みは Peatix と connpass で受け付けます。普段使っている方をフォローしておくと、新しいイベントのお知らせが届きます。見学だけでも歓迎です。</p>
     <FollowLinks />
 
     <h2>企画を出す・話す</h2>
     <p>
-      「こんな勉強会をやりたい」「業務でこう使っている」など、企画や発表の希望はイベントの場で気軽に声をかけてください。扱うテーマは、ミートアップなどで話し合って決めていきます。
+      「こんな勉強会をやりたい」「業務でこう使っている」など、企画や発表の希望は、公開チャット（Discord）やイベントの場で気軽に声をかけてください。扱うテーマは、ミートアップなどで話し合って決めていきます。
     </p>
 
     <h2>守ってほしいこと</h2>

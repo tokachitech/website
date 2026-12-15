@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { u } from '../lib/url';
 import LogoMark from '../components/LogoMark.astro';
-import { PEATIX, CONNPASS } from '../lib/site';
+import { PEATIX, CONNPASS, DISCORD } from '../lib/site';
 
 interface Props {
   title?: string;
@@ -70,6 +70,7 @@ const nav = [
             <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
           ))}
           <span class="nav-sep" aria-hidden="true"></span>
+          <a class="ext chat" href={DISCORD} target="_blank" rel="noopener">Discord<span aria-hidden="true">↗</span></a>
           <a class="ext" href={PEATIX} target="_blank" rel="noopener">Peatix<span aria-hidden="true">↗</span></a>
           <a class="ext" href={CONNPASS} target="_blank" rel="noopener">connpass<span aria-hidden="true">↗</span></a>
         </nav>
@@ -94,6 +95,7 @@ const nav = [
             <a href={u('/brand/')}>ロゴ・素材</a>
             <a href="https://tokachitech.peatix.com/">Peatix</a>
             <a href="https://tokachitech.connpass.com/">connpass</a>
+            <a href={DISCORD}>Discord（公開チャット）</a>
             <a href="https://github.com/tokachitech/website">GitHub</a>
           </nav>
         </div>
@@ -134,6 +136,10 @@ const nav = [
   .bar nav a.ext span { font-family: var(--mono); font-size: 0.8em; margin-left: 0.3rem; color: var(--lime); }
   .bar nav a.ext:hover { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); }
   .bar nav a.ext:hover span { color: var(--lime-ink); }
+  .bar nav a.ext.chat { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); }
+  .bar nav a.ext.chat span { color: var(--lime-ink); }
+  .bar nav a.ext.chat:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .bar nav a.ext.chat:hover span { color: var(--lime); }
   @media (max-width: 760px) {
     .bar { flex-wrap: wrap; gap: 0.2rem; padding-top: 10px; }
     .brand-sub { display: none; }
