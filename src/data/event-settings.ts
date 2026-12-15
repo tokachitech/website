@@ -20,4 +20,8 @@ export const eventSettings: Record<string, EventSetting> = {
   '415298': {
     applyUrl: 'https://peatix.com/event/5308843',
   },
+  // カチテクI/O ～【オープンデータ】国交省LINKSを体験する～（2026-12-17）
+  '416327': {
+    applyUrl: 'https://peatix.com/event/5321739',
+  },
 };
