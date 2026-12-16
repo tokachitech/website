@@ -28,4 +28,8 @@ export const eventSettings: Record<string, EventSetting> = {
   '416418': {
     applyUrl: 'https://peatix.com/event/5323622',
   },
+  // カチテク Meetup #02 ～これからの活動を一緒に考えよう～（2027-01-21）
+  '416419': {
+    applyUrl: 'https://peatix.com/event/5323662',
+  },
 };
