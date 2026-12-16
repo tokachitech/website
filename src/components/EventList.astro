@@ -1,6 +1,5 @@
 ---
 import type { Ev } from '../lib/events';
-import { u } from '../lib/url';
 import EventImage from './EventImage.astro';
 
 interface Props { events: Ev[]; past?: boolean; }
@@ -18,13 +17,13 @@ const parts = (d: Date) => {
     const d = parts(e.start);
     return (
       <li class="reveal">
-        <a href={u(`/events/${e.id}/`)}>
+        <a href={past ? e.url : e.applyUrl} target="_blank" rel="noopener">
           <div class="date"><span class="y">{d.y}</span><span class="md">{d.md}</span><span class="w">{d.w}</span></div>
           <div class="body">
             <h3>{e.title}</h3>
             <p class="meta">{fmtTime(e.start, e.end)}　{e.venue ?? e.place}</p>
             {e.fee && <p class="meta">参加費：{e.fee}</p>}
-            <p class="src">{past ? '詳細を見る' : '詳細を見る・申し込む'}</p>
+            <p class="src">{past ? 'connpassで見る ↗' : `${e.applyLabel} ↗`}</p>
           </div>
           <EventImage ev={e} class="thumb" />
         </a>

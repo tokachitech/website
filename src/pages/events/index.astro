@@ -16,7 +16,7 @@ const { upcoming, past } = await getEvents();
 
     <h2>これからのイベント</h2>
     {upcoming.length > 0
-      ? <><p>見学だけでも歓迎です。各イベントのページから申し込めます。</p><EventList events={upcoming} /></>
+      ? <><p>見学だけでも歓迎です。申し込みはPeatixで受け付けています。</p><EventList events={upcoming} /></>
       : <p>次のイベントは準備中です。決まったらこのサイトと Peatix・connpass でお知らせします。</p>}
 
     <h2>お知らせを受け取る・話す</h2>

@@ -1,5 +1,5 @@
 ---
-import { formatDate, u } from '../lib/url';
+import { formatDate } from '../lib/url';
 import { getEvents } from '../lib/events';
 
 interface Props {
@@ -17,7 +17,7 @@ const events = (await getEvents()).all
       name: e.title,
       date: formatDate(e.start),
       venue: e.venue ?? e.place,
-      href: u(`/events/${e.id}/`),
+      href: e.applyUrl,
       past: (e.end ?? e.start).getTime() < Date.now(),
     },
   }));

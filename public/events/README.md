@@ -9,7 +9,7 @@ npm run event-image -- <connpassのイベントID> <PeatixのイベントURL | �
 
 | ファイル | 用途 |
 | --- | --- |
-| `<ID>.png` | 元画像（劣化なし）。SNS・connpass などで使い回す用。イベント詳細ページからダウンロードできる |
+| `<ID>.png` | 元画像（劣化なし）。SNS・connpass などで使い回す用 |
 | `<ID>.webp` | サイト表示用（WebP 品質90、最大幅1920px） |
 
 - 表示は元の縦横比のまま（文字入りのバナーが切れない）

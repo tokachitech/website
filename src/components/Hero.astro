@@ -12,9 +12,6 @@ const { next } = Astro.props;
   <div class="hero-map" data-hero-map aria-hidden="true"></div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap hero-inner">
-    <div class="hero-top">
-      <span class="chip">Tokachi Tech Community</span>
-    </div>
     <h1 id="hero-title"><span class="hl">十勝</span>の<wbr /><span class="it"><span class="lat">IT</span>コミュニティ</span></h1>
     <p class="hero-lead">
       農業、食、宇宙、ものづくり、行政、学校。仕事や立場はちがっても「テック」を共通の話題に集まるコミュニティです。勉強会や交流会を開いています。エンジニアでなくても、パソコンが得意でなくても参加できます。
@@ -27,13 +24,12 @@ const { next } = Astro.props;
       <p class="next-label"><span class="dot" aria-hidden="true"></span>Next Event</p>
       {next ? (
         <>
-          {next.image && <a href={u(`/events/${next.id}/`)} class="next-img"><EventImage ev={next} /></a>}
+          {next.image && <a href={next.applyUrl} target="_blank" rel="noopener" class="next-img"><EventImage ev={next} /></a>}
           <p class="next-date">{formatDateTime(next.start, next.end)}</p>
-          <p class="next-title"><a href={u(`/events/${next.id}/`)}>{next.title}</a></p>
+          <p class="next-title"><a href={next.applyUrl} target="_blank" rel="noopener">{next.title}</a></p>
           <p class="next-venue">{next.online ? 'オンライン' : (next.venue ?? next.place)}{next.fee && `　参加費：${next.fee}`}</p>
           <p class="next-actions">
             <a class="btn small ext" href={next.applyUrl} target="_blank" rel="noopener">{next.applyLabel}</a>
-            <a class="more" href={u(`/events/${next.id}/`)}>詳細</a>
             {next.applyExternal && <a class="more" href={next.url} target="_blank" rel="noopener">connpass ↗</a>}
           </p>
         </>
@@ -107,13 +103,7 @@ const { next } = Astro.props;
       linear-gradient(180deg, rgba(10, 12, 8, 0.45) 0%, rgba(10, 12, 8, 0) 30%),
       linear-gradient(75deg, rgba(10, 12, 8, 0.88) 0%, rgba(10, 12, 8, 0.55) 45%, rgba(10, 12, 8, 0.05) 80%);
   }
-  .hero-inner { width: 100%; padding-top: clamp(1.5rem, 4vh, 2.5rem); padding-bottom: clamp(1.25rem, 3vh, 2rem); }
-  .hero-top { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: clamp(1.5rem, 5vh, 3rem); }
-  .chip {
-    font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
-    padding: 0.3rem 0.8rem; border: 1px solid rgba(243, 241, 234, 0.4); border-radius: 999px;
-    backdrop-filter: blur(6px);
-  }
+  .hero-inner { width: 100%; padding-top: clamp(2.5rem, 7vh, 4.5rem); padding-bottom: clamp(1.25rem, 3vh, 2rem); }
   h1 {
     font-size: clamp(2.4rem, min(7.5vw, 11vh), 6.4rem); line-height: 1; letter-spacing: -0.05em;
     margin: 0 0 1rem; font-weight: 900;

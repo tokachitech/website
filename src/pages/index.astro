@@ -25,7 +25,7 @@ const { upcoming } = await getEvents();
             <li class="ev-row">
               <span class="ev-tag">Event</span>
               <span class="ev-when">{formatDateTime(e.start, e.end)}</span>
-              <a class="ev-title" href={u(`/events/${e.id}/`)}>{e.title}</a>
+              <a class="ev-title" href={e.applyUrl} target="_blank" rel="noopener">{e.title}</a>
               <span class="ev-where">{e.online ? 'オンライン' : (e.venue ?? e.place)}</span>
               <a class="ev-apply" href={e.applyUrl} target="_blank" rel="noopener">{e.applyLabel} ↗</a>
             </li>
