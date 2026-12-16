@@ -24,4 +24,8 @@ export const eventSettings: Record<string, EventSetting> = {
   '416327': {
     applyUrl: 'https://peatix.com/event/5321739',
   },
+  // カチテク味見会 ～【生成AI】ゆるLT～（2027-01-02）
+  '416418': {
+    applyUrl: 'https://peatix.com/event/5323622',
+  },
 };
