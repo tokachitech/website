@@ -1,7 +1,7 @@
 ---
 import type { Ev } from '../lib/events';
 import { u, formatDateTime } from '../lib/url';
-import { PEATIX, CONNPASS } from '../lib/site';
+import { PEATIX, CONNPASS, DISCORD } from '../lib/site';
 import { news } from '../lib/news';
 import EventImage from './EventImage.astro';
 
@@ -20,8 +20,8 @@ const { next } = Astro.props;
       農業、食、宇宙、ものづくり、行政、学校。仕事や立場はちがっても「テック」を共通の話題に集まるコミュニティです。勉強会や交流会を開いています。エンジニアでなくても、パソコンが得意でなくても参加できます。
     </p>
     <p class="hero-actions">
-      <a class="btn" href={u('/join/')}>参加する</a>
-      <a class="btn ghost" href={u('/events/')}>イベントを見る</a>
+      <a class="btn" href={u('/events/')}>イベントに参加する</a>
+      <a class="btn ghost" href={DISCORD} target="_blank" rel="noopener">Discordをのぞく</a>
     </p>
     <aside class="next" aria-label="次のイベント">
       <p class="next-label"><span class="dot" aria-hidden="true"></span>Next Event</p>

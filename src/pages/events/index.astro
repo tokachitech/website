@@ -4,25 +4,39 @@ import PageHead from '../../components/PageHead.astro';
 import FollowLinks from '../../components/FollowLinks.astro';
 import EventList from '../../components/EventList.astro';
 import { getEvents } from '../../lib/events';
+import { u } from '../../lib/url';
 
 const { upcoming, past } = await getEvents();
 ---
-<Base title="イベント" description="カチテクのイベント一覧">
-  <PageHead label="Events" title="イベント">  <p class="lead">勉強会、ハンズオン、もくもく会などの予定と記録です。</p>
-</PageHead>
+<Base title="イベント・参加" description="カチテクのイベントと参加方法">
+  <PageHead label="Events & Join" title="イベント・参加"></PageHead>
+  <div class="prose">
+    <p class="lead">会員制ではありません。十勝に住んでいる人、十勝で働いたり学んだりしている人なら、誰でも参加できます。エンジニアでなくても、学生でも、ITに詳しくなくても大丈夫です。</p>
+    <p>カチテクは、特定の企業や組織に属さない、有志による独立したコミュニティです。</p>
 
-  <h2>これからのイベント</h2>
-  {upcoming.length > 0 ? <EventList events={upcoming} /> : (
-    <p class="muted">現在予定しているイベントはありません。</p>
-  )}
-  <p>新しいイベントのお知らせを受け取るには、Peatix か connpass のグループをフォローしてください。</p>
-  <FollowLinks />
+    <h2>これからのイベント</h2>
+    {upcoming.length > 0
+      ? <><p>見学だけでも歓迎です。各イベントのページから申し込めます。</p><EventList events={upcoming} /></>
+      : <p>次のイベントは準備中です。決まったらこのサイトと Peatix・connpass でお知らせします。</p>}
 
-  {past.length > 0 && (
-    <>
-      <h2>過去のイベント</h2>
-      <EventList events={past} past />
-    </>
-  )}
+    <h2>お知らせを受け取る・話す</h2>
+    <p>Discord の公開チャットでは、イベントの感想や情報交換、ちょっとした質問など、イベントの日以外も話せます。Peatix や connpass でカチテクをフォローしておくと、新しいイベントのお知らせが届きます。</p>
+    <FollowLinks />
 
+    <h2>企画を出す・話す</h2>
+    <p>「こんな勉強会をやりたい」「業務でこう使っている」など、企画や発表の希望は、公開チャット（Discord）やイベントの場で気軽に声をかけてください。扱うテーマは、ミートアップなどで話し合って決めていきます。</p>
+
+    <h2>一緒に運営してくれる人を探しています</h2>
+    <p>カチテクはいま1人で運営しています。勉強会の企画、会場探し、当日の手伝い、告知など、できる範囲で関わってくれる人を募集しています。十勝近郊にお住まい・お勤めの方は、イベントの場で声をかけてください。</p>
+
+    <h2>守ってほしいこと</h2>
+    <p>参加にあたっては<a href={u('/code-of-conduct/')}>行動規範</a>を確認してください。</p>
+
+    {past.length > 0 && (
+      <>
+        <h2>過去のイベント</h2>
+        <EventList events={past} past />
+      </>
+    )}
+  </div>
 </Base>
