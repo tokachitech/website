@@ -5,6 +5,7 @@ import FollowLinks from '../components/FollowLinks.astro';
 import { getEvents } from '../lib/events';
 import { u, formatDateTime } from '../lib/url';
 import { news } from '../lib/news';
+import EventImage from '../components/EventImage.astro';
 
 const { upcoming } = await getEvents();
 
@@ -23,6 +24,7 @@ const { upcoming } = await getEvents();
         <ul class="ev-rows">
           {upcoming.slice(0, 3).map((e) => (
             <li class="ev-row">
+              <a class="ev-thumb" href={e.applyUrl} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><EventImage ev={e} /></a>
               <span class="ev-tag">Event</span>
               <span class="ev-when">{formatDateTime(e.start, e.end)}</span>
               <a class="ev-title" href={e.applyUrl} target="_blank" rel="noopener">{e.title}</a>
@@ -73,7 +75,10 @@ const { upcoming } = await getEvents();
   .news { display: grid; grid-template-columns: 12rem 1fr; gap: 1.5rem; }
   .news-item { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.5rem 3rem; align-items: start; }
   .ev-rows { list-style: none; margin: 0 0 2.5rem; padding: 0; border-top: 1px solid var(--ink); }
-  .ev-row { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: 'tag when title apply' 'tag when where apply'; column-gap: 1.2rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .ev-row { display: grid; grid-template-columns: 15rem auto minmax(0, 1fr) auto; grid-template-areas: 'thumb tag when apply' 'thumb title title apply' 'thumb where where apply'; column-gap: 1.2rem; row-gap: 0.35rem; align-items: center; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  .ev-thumb { grid-area: thumb; display: block; align-self: center; transition: opacity 0.2s ease; }
+  .ev-thumb:hover { opacity: 0.85; }
+  .ev-tag { justify-self: start; }
   .ev-tag { grid-area: tag; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; background: var(--lime); color: var(--lime-ink); padding: 0.15rem 0.5rem; border-radius: 4px; }
   .ev-when { grid-area: when; font-family: var(--mono); font-size: 0.85rem; font-weight: 500; }
   .ev-title { grid-area: title; font-weight: 900; font-size: 1.1rem; text-decoration: none; }
@@ -82,7 +87,8 @@ const { upcoming } = await getEvents();
   .ev-apply { grid-area: apply; font-weight: 700; font-size: 0.9rem; white-space: nowrap; background: var(--ink); color: var(--paper); padding: 0.5rem 1rem; border-radius: 999px; text-decoration: none; }
   .ev-apply:hover { background: var(--lime); color: var(--lime-ink); }
   @media (max-width: 760px) {
-    .ev-row { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'tag when' 'title title' 'where where' 'apply apply'; row-gap: 0.3rem; }
+    .ev-row { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'thumb thumb' 'tag when' 'title title' 'where where' 'apply apply'; row-gap: 0.3rem; }
+    .ev-thumb { margin-bottom: 0.5rem; }
     .ev-apply { justify-self: start; margin-top: 0.4rem; }
   }
   .ev-none { margin: 0 0 2rem; }
