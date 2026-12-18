@@ -53,6 +53,7 @@ Object.assign(marks, {
   // 透過・クリーム背景（1024×1024 の正方形）
   'kachitech-zou': svg(ZOU, '0 0 1024 1024'),
   'kachitech-zou-cream': svg(`<rect width="1024" height="1024" fill="${CREAM}"/>${ZOU}`, '0 0 1024 1024'),
+  'kachitech-zou-white': svg(`<rect width="1024" height="1024" fill="#FFFFFF"/>${ZOU}`, '0 0 1024 1024'),
   // アイコン：クリームの角丸
   'kachitech-zou-icon': svg(`<rect width="1024" height="1024" rx="230" fill="${CREAM}"/><g transform="translate(512 512) scale(.86) translate(-512 -512)">${ZOU}</g>`, '0 0 1024 1024'),
   // 文字と組み合わせる用（余白を詰めたもの）
@@ -70,6 +71,7 @@ export const markPng = {
   'kachitech-icon': [800, 800],
   'kachitech-zou': [1024, 1024],
   'kachitech-zou-cream': [1024, 1024],
+  'kachitech-zou-white': [1024, 1024],
   'kachitech-zou-icon': [800, 800],
   'kachitech-zou-mark': [850, 700],
   'kachitech-mark-white': [1000, 1000],
