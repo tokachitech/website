@@ -18,13 +18,12 @@ const logos: Item[] = [
   { base: 'kachitech-mark-food', name: 'マーク（食）', spec: '背景透過', bg: 'food' },
 ];
 const mascot: Item[] = [
-  { base: 'kachitech-naumann-logo', name: 'ロゴ（明るい背景用）', spec: '背景透過', bg: 'light' },
-  { base: 'kachitech-naumann-logo-dark', name: 'ロゴ（暗い背景用）', spec: '背景透過', bg: 'dark' },
-  { base: 'kachitech-naumann-logo-white', name: 'ロゴ（白背景）', spec: '白地付き', bg: 'white' },
-  { base: 'kachitech-naumann-icon', name: 'アイコン', spec: 'PNG 800×800', bg: 'light' },
-  { base: 'kachitech-naumann-white', name: 'マスコット（白背景・正方形）', spec: 'PNG 1000×1000', bg: 'white' },
-  { base: 'kachitech-naumann', name: 'マスコット（明るい背景用）', spec: '背景透過', bg: 'light' },
-  { base: 'kachitech-naumann-dark', name: 'マスコット（暗い背景用）', spec: '背景透過', bg: 'dark' },
+  { base: 'kachitech-zou', name: 'ナウマンゾウ（背景透過）', spec: 'PNG 1024×1024', bg: 'light' },
+  { base: 'kachitech-zou-cream', name: 'ナウマンゾウ（クリーム背景）', spec: 'PNG 1024×1024', bg: 'white' },
+  { base: 'kachitech-zou-icon', name: 'アイコン', spec: 'PNG 800×800', bg: 'light' },
+  { base: 'kachitech-zou-logo', name: 'ロゴ（明るい背景用）', spec: '背景透過', bg: 'light' },
+  { base: 'kachitech-zou-logo-dark', name: 'ロゴ（暗い背景用）', spec: '背景透過', bg: 'dark' },
+  { base: 'kachitech-zou-logo-white', name: 'ロゴ（白背景）', spec: '白地付き', bg: 'white' },
 ];
 const themes = [
   { key: 'field', label: '農業', note: '十勝の畑のパッチワーク' },
@@ -66,8 +65,9 @@ const fileName = (base: string, ext: string) => `${base.split('/').pop()}.${ext}
     ))}
   </div>
 
-  <h2>マスコット：ナウマンゾウ<span class="note">十勝・幕別町忠類で化石が見つかったナウマンゾウがモチーフ</span></h2>
-  <p class="muted">胴体はロゴと同じ3×3の区画です。ステッカーや SNS のアイコンなど、親しみやすさを出したい場面で使ってください。メインのロゴの代わりではなく、添えて使うサブロゴです。</p>
+  <h2>ロゴ：ナウマンゾウ<span class="note">デザイン：<a href="https://x.com/glico800" target="_blank" rel="noopener">グリコさん</a></span></h2>
+  <p class="zou-note">十勝・幕別町ゆかりのナウマンゾウのキャラクターです。鼻先の双葉には「十勝にITの文化が根づきますように」という願いを込めています。</p>
+  <p class="muted">ステッカーや SNS のアイコン、イベントの告知画像など、親しみやすさを出したい場面で使ってください。</p>
   <div class="kit">
     {mascot.map((it) => (
       <figure class:list={['item', it.wide && 'wide']}>
@@ -134,6 +134,7 @@ const fileName = (base: string, ext: string) => `${base.split('/').pop()}.${ext}
   .preview { height: 14rem; flex: none; padding: 1.5rem; overflow: hidden; box-sizing: border-box; }
   .preview { display: flex; align-items: center; justify-content: center; }
   .preview img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
+  .zou-note { margin: -0.5rem 0 0.5rem; max-width: 46rem; }
   .preview.light { background: #f3f1ea; padding: 2rem; }
   .preview.white { background: #e4e2db; padding: 1.5rem; }
   .preview.dark { background: #0f110d; }

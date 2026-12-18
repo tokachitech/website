@@ -49,16 +49,16 @@ const LOCKUP = (markFile, color, markHeight) => `<!doctype html><html><head><met
 <link rel="stylesheet" href="${rootUrl}/node_modules/@fontsource/zen-kaku-gothic-new/900.css">
 <link rel="stylesheet" href="${rootUrl}/node_modules/@fontsource/ibm-plex-mono/500.css">
 <style>@page{margin:0}*{margin:0}html,body{background:transparent}
-.l{display:inline-flex;align-items:center;gap:${markFile.includes('naumann') ? 26 : 28}px;padding:24px;font-family:'Zen Kaku Gothic New';font-feature-settings:'palt';color:${color}}
+.l{display:inline-flex;align-items:center;gap:${markFile.includes('zou') ? 26 : 28}px;padding:24px;font-family:'Zen Kaku Gothic New';font-feature-settings:'palt';color:${color}}
 .l img{height:${markHeight}px}
-.w{font-weight:900;font-size:${markFile.includes('naumann') ? 104 : 108}px;letter-spacing:-.03em;line-height:1}
-.w small{display:block;font-family:'IBM Plex Mono';font-weight:500;font-size:${markFile.includes('naumann') ? 25 : 26}px;letter-spacing:.14em;margin-top:14px;opacity:.6}</style></head>
+.w{font-weight:900;font-size:${markFile.includes('zou') ? 104 : 108}px;letter-spacing:-.03em;line-height:1}
+.w small{display:block;font-family:'IBM Plex Mono';font-weight:500;font-size:${markFile.includes('zou') ? 25 : 26}px;letter-spacing:.14em;margin-top:14px;opacity:.6}</style></head>
 <body><div class="l" id="l"><img src="${pathToFileURL(path.join(BRAND, markFile)).href}"><div class="w">カチテク<small>TOKACHI TECH</small></div></div></body></html>`;
 const LOCKUPS = [
   ['kachitech-logo', 'kachitech-mark.svg', '#0f110d', 150],
   ['kachitech-logo-dark', 'kachitech-mark-dark.svg', '#edeee6', 150],
-  ['kachitech-naumann-logo', 'kachitech-naumann.svg', '#0f110d', 170],
-  ['kachitech-naumann-logo-dark', 'kachitech-naumann-dark.svg', '#edeee6', 170],
+  ['kachitech-zou-logo', 'kachitech-zou-mark.svg', '#0f110d', 180],
+  ['kachitech-zou-logo-dark', 'kachitech-zou-mark.svg', '#edeee6', 180],
 ];
 
 const write = (file, text) => fs.writeFileSync(file, text);
@@ -98,12 +98,7 @@ async function buildLockups(browser) {
       const el = await page.$('#l');
       const box = await el.boundingBox();
       if (white) {
-        // 白地版：マスコットの区画のすき間と目もクリーム色から白にそろえる
-        const zou = mark.includes('naumann') ? marks['kachitech-naumann'].replaceAll('#f3f1ea', '#ffffff') : null;
-        await page.evaluate((zou) => {
-          document.getElementById('l').style.background = '#ffffff';
-          if (zou) document.querySelector('#l img').src = 'data:image/svg+xml;base64,' + btoa(zou);
-        }, zou);
+        await page.evaluate(() => { document.getElementById('l').style.background = '#ffffff'; });
         await page.waitForTimeout(150);
       }
       await el.screenshot({ path: path.join(BRAND, `${out}.png`), omitBackground: !white });
