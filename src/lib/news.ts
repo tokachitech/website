@@ -18,9 +18,9 @@ export interface News {
 export const news: News[] = [
   {
     title: 'カチテクの新しいロゴができました。',
-    body: 'グリコさんがナウマンゾウのロゴを作ってくれました。お披露目は公開チャットで行いました。',
-    bodyHtml: '<a href="https://x.com/glico800" target="_blank" rel="noopener">グリコさん</a>がナウマンゾウのロゴを作ってくれました。お披露目は<a href="https://discord.gg/FsSGVN2NK" target="_blank" rel="noopener">公開チャット</a>で行いました。',
-    facts: [['デザイン', 'グリコさん', 'https://x.com/glico800'], ['形式', 'SVG・PNG（背景透過・白背景・クリーム背景）']],
+    body: 'ぐりこさんがナウマンゾウのロゴを作ってくれました。お披露目は公開チャットで行いました。',
+    bodyHtml: '<a href="https://x.com/glico800" target="_blank" rel="noopener">ぐりこさん</a>がナウマンゾウのロゴを作ってくれました。お披露目は<a href="https://discord.gg/FsSGVN2NK" target="_blank" rel="noopener">公開チャット</a>で行いました。',
+    facts: [['デザイン', 'ぐりこさん', 'https://x.com/glico800'], ['形式', 'SVG・PNG（背景透過・白背景・クリーム背景）']],
     when: '新しいロゴ',
     link: { href: '/brand/', label: 'ロゴ・素材を見る' },
   },
