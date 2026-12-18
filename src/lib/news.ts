@@ -5,7 +5,8 @@
 export interface News {
   title: string;
   body: string;
-  facts: [string, string][];
+  /** [見出し, 値, リンク先（任意）] */
+  facts: ([string, string] | [string, string, string])[];
   /** 帯に添える短い補足 */
   when: string;
   /** お知らせ欄に出すリンク（任意） */
@@ -17,9 +18,9 @@ export interface News {
 export const news: News[] = [
   {
     title: 'カチテクの新しいロゴができました。',
-    body: '鼻先に双葉を乗せたナウマンゾウのロゴを、グリコさんが作ってくれました。十勝・幕別町ゆかりのナウマンゾウに「十勝にITの文化が根づきますように」という願いを重ねています。お披露目は公開チャットで行いました。ロゴ・素材のページからダウンロードできます。',
-    bodyHtml: '鼻先に双葉を乗せたナウマンゾウのロゴを、<a href="https://x.com/glico800" target="_blank" rel="noopener">グリコさん</a>が作ってくれました。十勝・幕別町ゆかりのナウマンゾウに「十勝にITの文化が根づきますように」という願いを重ねています。お披露目は<a href="https://discord.gg/FsSGVN2NK" target="_blank" rel="noopener">公開チャット</a>で行いました。ロゴ・素材のページからダウンロードできます。',
-    facts: [['デザイン', 'グリコさん'], ['形式', 'SVG・PNG（背景透過・白背景・クリーム背景）']],
+    body: 'グリコさんがナウマンゾウのロゴを作ってくれました。お披露目は公開チャットで行いました。',
+    bodyHtml: '<a href="https://x.com/glico800" target="_blank" rel="noopener">グリコさん</a>がナウマンゾウのロゴを作ってくれました。お披露目は<a href="https://discord.gg/FsSGVN2NK" target="_blank" rel="noopener">公開チャット</a>で行いました。',
+    facts: [['デザイン', 'グリコさん', 'https://x.com/glico800'], ['形式', 'SVG・PNG（背景透過・白背景・クリーム背景）']],
     when: '新しいロゴ',
     link: { href: '/brand/', label: 'ロゴ・素材を見る' },
   },
