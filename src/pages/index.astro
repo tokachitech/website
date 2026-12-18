@@ -42,7 +42,7 @@ const { upcoming } = await getEvents();
           <div>
             {n.bodyHtml ? <p set:html={n.bodyHtml} /> : <p>{n.body}</p>}
             <dl class="facts">
-              {n.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+              {n.facts.map(([k, v, href]) => <div><dt>{k}</dt><dd>{href ? <a href={href} target="_blank" rel="noopener">{v}</a> : v}</dd></div>)}
             </dl>
             {n.link && (n.link.href.startsWith('/')
               ? <p class="news-link internal"><a class="btn" href={u(n.link.href)}>{n.link.label}</a></p>
